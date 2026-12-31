@@ -31,22 +31,17 @@
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   [hidden] { display:none !important; }
   html, body {
-    margin:0; height:100%; overflow:hidden; background:var(--bg0); color:var(--ink);
+    margin:0; height:100%; overflow:hidden; color:var(--ink);
     font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
     touch-action:manipulation; user-select:none; -webkit-user-select:none;
-  }
-  body {
-    background:
-      radial-gradient(60vmax 45vmax at 12% -8%, rgba(76,104,255,.38), transparent 70%),
-      radial-gradient(55vmax 45vmax at 105% 105%, rgba(20,184,166,.26), transparent 70%),
-      linear-gradient(180deg, var(--bg1), var(--bg0) 75%);
   }
   #app {
     height:100%; max-width:820px; margin:0 auto; display:flex; flex-direction:column;
     padding:max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   }
   header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:4px 0 8px; }
-  header h1 { margin:0; font-size:.85rem; font-weight:600; color:var(--muted); line-height:1.25; }
+  header, .keyhint { text-shadow:0 1px 3px rgba(8,12,34,.75); }
+  header h1 { margin:0; font-size:.85rem; font-weight:600; color:#dbe4ff; line-height:1.25; }
   header .lvl { display:block; font-size:1.55rem; font-weight:800; color:var(--ink); }
   .iconbtn {
     width:46px; height:46px; border-radius:50%; border:1px solid rgba(255,255,255,.14);
@@ -57,7 +52,7 @@
 
   #board {
     flex:1; min-height:0; display:grid; align-content:center; justify-content:center;
-    grid-template-columns:repeat(var(--cols,5), var(--tw)); gap:34px var(--gap,12px); padding:26px 0 12px;
+    grid-template-columns:repeat(var(--cols,5), var(--tw)); gap:46px var(--gap,12px); padding:42px 0 8px;
   }
   .tubewrap { display:flex; flex-direction:column; align-items:center; gap:8px; }
   .tube {
@@ -67,7 +62,7 @@
   }
   .glass {
     position:absolute; inset:0; overflow:hidden; border-radius:7px 7px calc(var(--tw) / 2) calc(var(--tw) / 2);
-    background:linear-gradient(90deg, rgba(255,255,255,.13), rgba(255,255,255,.04) 35%, rgba(255,255,255,.09));
+    background:linear-gradient(90deg, rgba(12,18,48,.5), rgba(12,18,48,.34) 35%, rgba(12,18,48,.46));
     display:flex; flex-direction:column-reverse;
   }
   .tube::before { /* camın ağzı */
@@ -95,20 +90,20 @@
     background:var(--c); box-shadow:inset 0 0 0 20px rgba(255,255,255,.3);
   }
   #stream { position:fixed; z-index:20; width:7px; border-radius:4px; pointer-events:none; transform-origin:top; }
-  .keyhint { font-size:.75rem; color:var(--muted); display:none; }
+  .keyhint { font-size:.75rem; color:#dbe4ff; display:none; }
   @media (hover:hover) and (pointer:fine) { .keyhint { display:block; } .tube:hover:not(.sel) { transform:translateY(-5px); } }
 
   footer { display:flex; gap:10px; justify-content:center; padding-top:6px; }
   .btn {
     flex:1 1 0; min-width:0; max-width:230px; height:54px; border-radius:18px; padding:0 10px;
-    border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.09); color:var(--ink);
+    border:1px solid rgba(255,255,255,.14); background:rgba(22,30,72,.82); color:var(--ink);
     font-family:inherit; font-size:.95rem; font-weight:700; line-height:1.15; cursor:pointer;
     display:flex; align-items:center; justify-content:center; gap:8px;
   }
   .btn:active, .iconbtn:active { transform:scale(.96); }
   .btn.primary { background:var(--accent); color:#062430; border:0; max-width:none; width:100%; font-size:1.05rem; }
   .btn.reward { background:#ffc94d; color:#332200; border:0; }
-  .btn[disabled] { opacity:.4; cursor:not-allowed; }
+  .btn[disabled] { color:#8c98c4; cursor:not-allowed; }
 
   #toast {
     position:fixed; left:50%; bottom:100px; transform:translate(-50%,16px); z-index:40;
@@ -133,12 +128,60 @@
   #fakead .btn { background:#111; color:#fff; max-width:none; width:100%; }
   #fakead small { color:#4b5563; }
   @media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } }
+
+  /* Sahne: arka planlar JS ile ekrana göre çizilir, 4 bölümde bir değişir */
+  html { background:var(--bg0); }
+  #scene { position:fixed; inset:0; width:100%; height:100%; z-index:-1; transition:opacity .6s; }
+  #scene.off { opacity:0; }
+  #scene text { font-family:inherit; }
+  .mv { animation:mv var(--t,30s) linear infinite; animation-delay:var(--d,0s); }
+  @keyframes mv { from { transform:translate(var(--x0),var(--y0)); } to { transform:translate(var(--x1),var(--y1)); } }
+  .sway { transform-box:fill-box; transform-origin:50% 100%; animation:sway var(--t,4s) ease-in-out infinite alternate; animation-delay:var(--d,0s); }
+  .swing { transform-box:fill-box; transform-origin:50% 0; animation:sway var(--t,4s) ease-in-out infinite alternate; }
+  @keyframes sway { from { transform:rotate(-5deg); } to { transform:rotate(5deg); } }
+  .twk { animation:twk 3s ease-in-out infinite alternate; animation-delay:var(--d,0s); }
+  @keyframes twk { to { opacity:.2; } }
+
+  /* Tüplerin suratı: ağzın üstünde bakan gözler */
+  .eyes { position:absolute; z-index:4; left:50%; bottom:calc(100% - 3px); transform:translateX(-50%); display:flex; gap:1px; }
+  .eyes i { position:relative; width:calc(var(--tw) * .4); height:calc(var(--tw) * .4); border-radius:50%; background:#fff; border:2px solid #17203f; overflow:hidden; }
+  .eyes i::before { content:""; position:absolute; width:46%; height:46%; border-radius:50%; background:#17203f; left:27%; top:27%; transform:translate(var(--px,0),var(--py,0)); transition:transform .2s; }
+  .eyes i::after { content:""; position:absolute; left:-2px; right:-2px; top:-2px; height:110%; background:var(--lid,#8fa3d8); transform:translateY(-102%); animation:blink 4.5s infinite; animation-delay:var(--b,0s); }
+  @keyframes blink { 0%,94%,100% { transform:translateY(-102%); } 97% { transform:translateY(0); } }
+  .tube.zz .eyes i::after { animation:none; transform:translateY(-30%); }
+  .tube.sel .eyes i { transform:scale(1.12); }
+  .tube.done .eyes { gap:0; }
+  .tube.done .eyes i { background:#141a33; border-radius:4px 4px 50% 50%; height:calc(var(--tw) * .32); border-color:#fff; }
+  .tube.done .eyes i::before { background:rgba(255,255,255,.75); border-radius:2px; width:12%; height:60%; left:24%; top:10%; transform:rotate(28deg); }
+  .tube.done .eyes i::after { display:none; }
+  .tube.done .eyes::before { content:""; position:absolute; top:2px; left:-3px; right:-3px; height:4px; border-radius:2px; background:#141a33; z-index:1; }
+  .tube.party { animation:party .8s ease-in-out; }
+  @keyframes party { 20% { transform:translateY(-16px) rotate(-9deg); } 45% { transform:translateY(-4px) rotate(9deg); } 70% { transform:translateY(-9px) rotate(-5deg); } }
+  .tube.no { animation:no .38s; }
+  @keyframes no { 25% { transform:translateX(-7px) rotate(-3deg); } 50% { transform:translateX(7px) rotate(3deg); } 75% { transform:translateX(-4px); } }
+  .seg.hid { --c:#2b3767 !important; color:#c9d5ff; font-weight:800; }
+
+  #say { position:fixed; z-index:30; max-width:190px; padding:8px 13px; border-radius:16px; background:#fff; color:#17203f; font-size:.92rem; font-weight:700; line-height:1.25; text-align:center; pointer-events:none; opacity:0; transform:scale(.6); transform-origin:var(--ox,50%) 100%; transition:opacity .15s, transform .22s cubic-bezier(.2,1.7,.5,1); }
+  #say.show { opacity:1; transform:none; }
+  #say::after { content:""; position:absolute; left:calc(var(--ox,50%) - 7px); top:100%; border:7px solid transparent; border-top-color:#fff; border-bottom:0; }
+  #boom { position:fixed; z-index:35; left:0; right:0; top:32%; text-align:center; font-size:clamp(2.4rem,12vw,4rem); font-weight:900; color:#ffe15c; -webkit-text-stroke:2px #17203f; paint-order:stroke fill; pointer-events:none; opacity:0; }
+  #boom.go { animation:boom 1.1s cubic-bezier(.2,1.5,.5,1); }
+  @keyframes boom { 0% { opacity:0; transform:scale(.3) rotate(-8deg); } 25%,70% { opacity:1; transform:scale(1) rotate(-3deg); } 100% { opacity:0; transform:scale(1.1) translateY(-40px); } }
+  #info { display:flex; align-items:center; gap:10px; margin-left:auto; font-weight:700; font-size:.92rem; text-align:right; line-height:1.2; }
+  #info small { display:block; font-weight:600; color:#cdd8f7; font-size:.8rem; }
+  #clock { padding:6px 11px; border-radius:12px; background:#ffc94d; color:#332200; font-variant-numeric:tabular-nums; }
+  .stars { display:flex; justify-content:center; gap:6px; margin-bottom:8px; }
+  .stars svg { width:46px; height:46px; fill:#33406f; }
+  .stars svg.on { fill:#ffd23f; animation:rise .4s backwards cubic-bezier(.2,1.7,.5,1); }
+  .stars svg:nth-child(2) { width:58px; height:58px; animation-delay:.15s; } .stars svg:nth-child(3) { animation-delay:.3s; }
 </style>
 </head>
 <body>
+<svg id="scene" aria-hidden="true"></svg>
 <div id="app">
   <header>
     <h1>Renk Tüpleri <span class="lvl" id="lvl">Seviye 1</span></h1>
+    <div id="info"><span id="clock" hidden></span><span><span id="total">★ 0</span><small id="rank">Çırak</small></span></div>
     <button class="iconbtn" id="mute" aria-label="Sesi aç/kapat"></button>
   </header>
 
@@ -152,12 +195,15 @@
 </div>
 
 <script src="../olcum.js"></script>
+<div id="say" role="status"></div>
+<div id="boom" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 <canvas id="confetti"></canvas>
 
 <div class="overlay" id="win">
   <div class="card">
-    <h2>Bölüm tamamlandı!</h2>
+    <div class="stars" id="stars"></div>
+    <h2 id="wintitle">Bölüm tamamlandı!</h2>
     <p id="winmsg"></p>
     <button class="btn primary" id="next">Sonraki bölüm</button>
   </div>
@@ -167,7 +213,7 @@
   <div class="card">
     <h2>Nasıl oynanır?</h2>
     <p>Bir tüpe dokun, sonra rengin uygun olduğu başka bir tüpe dokun. Üstteki aynı renkler birlikte aktarılır.
-    Her tüp tek renkle dolunca bölüm biter.<br><br>
+    Her tüp tek renkle dolunca bölüm biter. Az hamle, çok yıldız.<br><br>
     <b>PC:</b> 1–9 ve 0 tuşları tüp seçer, Z geri alır, R yeniden başlatır.<br><br><a href="../gizlilik.html" style="color:#38bdf8">Gizlilik politikası</a></p>
     <button class="btn primary" id="helpok">Başla</button>
   </div>
@@ -311,12 +357,12 @@
   const board = $("board");
   // Tüp ölçüsünü ekrana göre hesapla: alan neyse onu doldur
   function layout() {
-    const n = tubes.length, W = board.clientWidth, H = board.clientHeight - 38;
+    const n = tubes.length, W = board.clientWidth, H = board.clientHeight - 52;
     let best = null;
     for (let rows = 1; rows <= 3; rows++) {
       const cols = Math.ceil(n / rows), gap = Math.min(22, Math.max(8, W / cols * .16));
       let tw = Math.min(74, (W - gap * (cols - 1) - 8) / cols);
-      const seg = Math.min(tw * .86, ((H - (rows - 1) * 34) / rows - tw * .3 - 26) / 4);
+      const seg = Math.min(tw * .86, ((H - (rows - 1) * 46) / rows - tw * .3 - 26) / 4);
       tw = Math.min(tw, seg / .62);
       if (!best || tw * seg > best.tw * best.seg * 1.05) best = { cols, gap, tw, seg };
     }
@@ -329,20 +375,27 @@
     tubes.forEach((t, i) => {
       const wrap = document.createElement("div"); wrap.className = "tubewrap";
       const el = document.createElement("div"), glass = document.createElement("div");
-      el.className = "tube" + (i === selected ? " sel" : "") + (t.length === CAP && t.every((c) => c === t[0]) ? " done" : "");
+      el.className = "tube" + (i === selected ? " sel" : "") + (t.length === CAP && t.every((c) => c === t[0]) ? " done" : "") + (t.length ? "" : " zz");
       el.dataset.i = i; glass.className = "glass";
       t.forEach((c, k) => {
         const s = document.createElement("div"); s.className = "seg" + (k === t.length - 1 ? " top" : "");
         s.style.setProperty("--c", COLORS[c]); s.textContent = GLYPH[c];
+        if (k < (hid[i] || 0)) { s.classList.add("hid"); s.textContent = "?"; }
         glass.appendChild(s);
       });
-      el.appendChild(glass); wrap.appendChild(el);
+      el.appendChild(glass);
+      const eyes = document.createElement("div"); eyes.className = "eyes"; eyes.innerHTML = "<i></i><i></i>";
+      const cols = +board.style.getPropertyValue("--cols") || 5, look = selected >= 0 && selected !== i ? selected : -1;
+      eyes.style.setProperty("--px", look < 0 ? "0" : Math.sign(look % cols - i % cols) * 45 + "%");
+      eyes.style.setProperty("--py", selected === i ? "-45%" : look < 0 ? "10%" : Math.sign(Math.floor(look / cols) - Math.floor(i / cols)) * 45 + "%");
+      eyes.style.setProperty("--b", -((performance.now() / 1000 + i * 1.7) % 4.5) + "s");
+      el.appendChild(eyes); wrap.appendChild(el);
       const hint = document.createElement("div"); hint.className = "keyhint";
       hint.textContent = i < 9 ? String(i + 1) : i === 9 ? "0" : "";
       wrap.appendChild(hint);
       board.appendChild(wrap);
     });
-    $("lvl").textContent = "Seviye " + level;
+    $("lvl").textContent = "Seviye " + level; paintStars();
     $("undo").disabled = history.length === 0;
   }
   window.addEventListener("resize", () => { finishPour(); render(); });
@@ -383,6 +436,97 @@
     me.t = setTimeout(finishPour, T); pouring = me;
   }
 
+  /* ---------------- Tüplerin dili ---------------- */
+  const LAF = {
+    sec: ["Gıdıklanıyorum!", "Beni mi seçtin?", "Kemerimi bağladım.", "Nazik dök, lütfen.", "Heyecanlandım şimdi.", "Uçuşa hazırım!"],
+    dolu: ["Doluyum, çok doluyum.", "Yer yok, sonraki tüpe!", "Bir damla daha alamam.", "Şişerim sonra."],
+    renk: ["O renk bana yakışmaz.", "Olmaz, karışırız!", "Biz onunla küsüz.", "Annem karışma dedi.", "Zevkler ve renkler..."],
+    bitti: ["Tek renk, tek yürek!", "Karizma tamam.", "Ben oldum!", "Şıklığıma bakın.", "Fotoğrafımı çek!", "Bana dokunma, güzelim."],
+    bos: ["Karnım aç.", "Uyuyordum...", "İçim bomboş.", "Diyetteyim."],
+    bekle: ["Uyuyakaldın mı?", "Çayımı içtim, hadi.", "Ben beklerim, sorun değil.", "İpucu: biri bana dokunsun.", "Saçlarım ağardı burada."],
+    geri: ["Geri vites!", "Hiç olmamış gibi yapalım.", "Kimse görmedi."]
+  };
+  const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
+  let sayT = 0, idleT = 0, lastLaf = "";
+  function say(i, kind) {
+    const el = board.querySelector('[data-i="' + i + '"]'); if (!el) return;
+    let t; do t = pickOne(LAF[kind]); while (t === lastLaf); lastLaf = t;
+    const b = $("say"), r = el.getBoundingClientRect(); b.textContent = t;
+    const w = b.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+    b.style.left = x + "px"; b.style.top = Math.max(8, r.top - r.width * .4 - b.offsetHeight - 12) + "px";
+    b.style.setProperty("--ox", Math.max(14, Math.min(w - 14, r.left + r.width / 2 - x)) + "px");
+    b.classList.add("show"); clearTimeout(sayT); sayT = setTimeout(() => b.classList.remove("show"), 1700);
+  }
+  function hush() { clearTimeout(sayT); $("say").classList.remove("show"); }
+  function idle() { clearTimeout(idleT); idleT = setTimeout(() => { if (!won && !document.querySelector(".overlay.show") && !document.hidden) say(Math.floor(Math.random() * tubes.length), "bekle"); idle(); }, 14000); }
+  function act(i, cls) { const el = board.querySelector('[data-i="' + i + '"]'); if (el) { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 850); } }
+  function boom(t) { const b = $("boom"); b.textContent = t; b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); }
+
+  /* ---------------- Yıldız ve unvan ---------------- */
+  const RANKS = [[0, "Çırak"], [15, "Kalfa"], [40, "Usta"], [80, "Simyacı"], [150, "Renk Profesörü"], [300, "Efsane"]];
+  let stars = store.get("rt_stars", 0);
+  const rankOf = (n) => RANKS.filter((r) => n >= r[0]).pop()[1];
+  function paintStars() { $("total").textContent = "★ " + stars; $("rank").textContent = rankOf(stars); }
+
+  /* ---------------- Özel bölümler ----------------
+     3, 8, 13... gizli renk: alttaki renkler ancak üste çıkınca görünür.
+     5, 10, 15... hız bölümü: süre içinde bitirene 2 ek yıldız; süre dolarsa ceza yok. */
+  let hid = [], streak = 0, lastDone = -9, limit = 0, t0 = 0, clockT = 0, lastTheme = -1;
+  const kindOf = (lv) => lv % 5 === 3 ? "gizli" : lv % 5 === 0 ? "hiz" : "";
+  const leftSec = () => t0 ? Math.max(0, Math.ceil(limit - (performance.now() - t0) / 1000)) : limit;
+  function tick() {
+    const c = $("clock"); if (!limit) { c.hidden = true; return; }
+    const n = leftSec(); c.hidden = false; c.textContent = Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
+    if (n === 0) { clearInterval(clockT); limit = 0; toast("Süre bitti ama telaş yok, bölüme devam"); setTimeout(() => { $("clock").hidden = true; }, 1500); }
+    else if (n <= 10 && t0) beep(880, .05, "square");
+  }
+  const runs = (t) => t.reduce((a, x) => a + x.filter((c, k) => !k || c !== x[k - 1]).length, 0);
+
+  /* ---------------- Sahneler ---------------- */
+  const SAHNE = ["Çılgın laboratuvar", "Deniz altı", "Uzay istasyonu", "Balonlu vadi", "Karlı köy"];
+  const themeOf = (lv) => Math.floor((lv - 1) / 4) % SAHNE.length;
+  const R = (a, b) => a + Math.random() * (b - a), many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+  const mv = (x0, y0, x1, y1, t, d, inner) => '<g class="mv" style="--x0:' + x0 + "px;--y0:" + y0 + "px;--x1:" + x1 + "px;--y1:" + y1 + "px;--t:" + t + "s;--d:-" + d + 's">' + inner + "</g>";
+  const bubbles = (W, H, n, col) => many(n, () => { const x = R(0, W); return mv(x, H + 20, x + R(-30, 30), -30, R(9, 20), R(0, 20), '<circle r="' + R(3, 9) + '" fill="none" stroke="' + col + '" stroke-width="2" opacity=".5"/>'); });
+  const grad = (a, b, c) => '<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="' + a + '"/><stop offset=".6" stop-color="' + b + '"/><stop offset="1" stop-color="' + c + '"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/>';
+  const cizim = [
+    (W, H) => grad("#27366f", "#1b2757", "#141c40") + // laboratuvar
+      '<g opacity=".5" fill="none" stroke="#8fa6ef" stroke-width="2"><rect x="' + W * .06 + '" y="' + H * .1 + '" width="' + Math.min(230, W * .55) + '" height="96" rx="6" fill="#1a3b3d"/></g><g fill="#cfe8dc" opacity=".55" font-size="17" font-weight="600"><text x="' + (W * .06 + 16) + '" y="' + (H * .1 + 36) + '">H₂O + çay = mutluluk</text><text x="' + (W * .06 + 16) + '" y="' + (H * .1 + 68) + '">mavi + sarı = kavga</text></g>' +
+      '<g class="swing" style="--t:3s"><path d="M' + W * .84 + ' 0v' + H * .13 + '" stroke="#5a6cab" stroke-width="3"/><path d="M' + (W * .84 - 32) + " " + (H * .13 + 22) + 'q32-44 64 0z" fill="#e9b949"/><circle cx="' + W * .84 + '" cy="' + (H * .13 + 25) + '" r="9" fill="#fff3c4"/></g>' +
+      '<rect y="' + (H - 104) + '" width="' + W + '" height="104" fill="#3a2b52"/><rect y="' + (H - 108) + '" width="' + W + '" height="9" fill="#54407a"/>' +
+      '<g transform="translate(' + (W * .1) + "," + (H - 108) + ')"><path d="M-9-62v24L-32 0h64L9-38v-24z" fill="#7ce0c3" opacity=".55" stroke="#c7f5e6" stroke-width="2"/></g>' + bubbles(W, H, 7, "#9fe8d3") +
+      mv(-90, H - 108, W + 90, H - 108, 34, 6, '<g fill="#0d1330"><g class="sway" style="--t:.7s"><path d="M-30-22q-22-6-18-32" stroke="#0d1330" stroke-width="6" fill="none" stroke-linecap="round"/></g><ellipse cx="-6" cy="-21" rx="27" ry="13"/><circle cx="24" cy="-32" r="12"/><path d="M14-40l3-13 8 9zM26-44l9-8 1 13z"/><path d="M-24-12v12M-14-10v10M8-10v10M16-12v12" stroke="#0d1330" stroke-width="6" stroke-linecap="round"/><circle cx="28" cy="-34" r="2.500" fill="#ffd23f"/></g>'),
+    (W, H) => grad("#0e6f96", "#0a4a78", "#082c52") + // deniz
+      '<g fill="#c9f4ff" opacity=".07"><path d="M' + W * .1 + " 0L" + W * .35 + " 0L" + W * .6 + " " + H + "L" + W * .1 + " " + H + 'z"/><path d="M' + W * .6 + " 0h" + W * .14 + "L" + W + " " + H * .8 + "V" + H + "h-" + W * .3 + 'z"/></g>' + bubbles(W, H, 16, "#bff0ff") +
+      many(4, (i) => { const c = ["#ff9d4d", "#ffd84d", "#ff7ab8", "#8be36b"][i], y = H * (.13 + i * .22), k = i % 2 ? -1 : 1; return mv(k > 0 ? -80 : W + 80, y, k > 0 ? W + 80 : -80, y + R(-40, 40), 22 + i * 6, i * 7 + 3, '<g transform="scale(' + k + ',1)" opacity=".85"><path d="M-24 0l-20-14v28z" fill="' + c + '"/><ellipse rx="28" ry="17" fill="' + c + '"/><circle cx="13" cy="-4" r="7" fill="#fff"/><circle cx="15" cy="-4" r="3.500" fill="#10233f"/><path d="M14 7q6 3 10-1" stroke="#10233f" stroke-width="2" fill="none"/></g>'); }) +
+      '<path d="M0 ' + (H - 62) + "q" + W / 4 + "-40 " + W / 2 + " 0t" + W / 2 + ' 0V' + H + 'H0z" fill="#c9a565" opacity=".75"/>' + many(Math.ceil(W / 90), (i) => '<g class="sway" style="--t:' + R(3, 5) + 's"><path d="M' + (i * 90 + 24) + " " + (H - 40) + "q-16-34 0-62t0-" + R(30, 70) + '" stroke="#1fae7a" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/></g>'),
+    (W, H) => grad("#130f33", "#211a52", "#3a2268") + // uzay
+      many(70, () => '<circle class="twk" style="--d:-' + R(0, 3) + 's" cx="' + R(0, W) + '" cy="' + R(0, H) + '" r="' + R(.7, 2.2) + '" fill="#fff"/>') +
+      '<g transform="translate(' + W * .84 + "," + H * .2 + ')"><circle r="42" fill="#f2915c"/><path d="M-41-8q40 16 82 0M-36 20q36 12 72 0" stroke="#d8703d" stroke-width="7" fill="none"/><ellipse rx="70" ry="13" fill="none" stroke="#ffd9a0" stroke-width="6" transform="rotate(-18)" opacity=".8"/></g>' +
+      '<circle cx="' + W * .12 + '" cy="' + H * .72 + '" r="26" fill="#58c7c2"/><circle cx="' + (W * .12 - 7) + '" cy="' + (H * .72 - 6) + '" r="6" fill="#3da39e"/>' +
+      mv(-90, H * .55, W + 90, H * .1, 26, 8, '<g transform="rotate(62)"><g class="sway" style="--t:.18s"><path d="M-8 30L0 60 8 30z" fill="#ffb02e"/></g><path d="M0-36q18 22 14 66h-28q-4-44 14-66z" fill="#eef2ff"/><path d="M-14 12l-12 20 12-3zM14 12l12 20-12-3z" fill="#ff5d73"/><circle cy="-4" r="7" fill="#4fb6ff" stroke="#8b98c9" stroke-width="3"/></g>') +
+      mv(W + 80, H * .3, -80, H * .42, 32, 2, '<ellipse cy="-8" rx="17" ry="16" fill="#b9f5d0" opacity=".85"/><circle cx="-5" cy="-9" r="3" fill="#17203f"/><circle cx="5" cy="-9" r="3" fill="#17203f"/><path d="M-4-2q4 4 8 0" stroke="#17203f" stroke-width="2" fill="none"/><ellipse rx="38" ry="11" fill="#9aa7dd"/><circle cx="-20" cy="1" r="3" fill="#ffe15c"/><circle cy="4" r="3" fill="#ffe15c"/><circle cx="20" cy="1" r="3" fill="#ffe15c"/>') +
+      '<path d="M0 ' + (H - 76) + "q" + W / 2 + "-46 " + W + ' 0V' + H + 'H0z" fill="#5a4a8f"/><ellipse cx="' + W * .3 + '" cy="' + (H - 50) + '" rx="26" ry="8" fill="#463876"/><ellipse cx="' + W * .75 + '" cy="' + (H - 36) + '" rx="34" ry="9" fill="#463876"/>',
+    (W, H) => grad("#3b2a6b", "#a5476f", "#e07b4f") + // vadi
+      '<circle cx="' + W * .5 + '" cy="' + H * .84 + '" r="' + Math.min(130, W * .28) + '" fill="#ffc266" opacity=".75"/>' +
+      many(6, (i) => { const c = ["#ff5d73", "#ffd23f", "#4fc3f7", "#8be36b", "#ff9d4d", "#c792ff"][i], x = W * (.08 + i * .17), k = R(.6, 1.15); return mv(x, H * .95, x + R(-40, 40), -120, R(34, 60), i * 10 + 4, '<g transform="scale(' + k + ')"><path d="M0-46c-34 0-38 40-14 66h28C38-6 34-46 0-46z" fill="' + c + '"/><path d="M0-46c-12 0-14 40-6 66h12C14-6 12-46 0-46z" fill="#fff" opacity=".45"/><path d="M-11 20l4 14M11 20l-4 14" stroke="#4a2d3f" stroke-width="2"/><rect x="-9" y="33" width="18" height="12" rx="3" fill="#7a4a2f"/></g>'); }) +
+      '<path d="M0 ' + (H - 100) + "q" + W * .25 + "-60 " + W * .5 + "-10t" + W * .5 + '-20V' + H + 'H0z" fill="#7c3d55"/>' +
+      many(Math.ceil(W / 78), (i) => { const x = i * 78 + 30, h = R(60, 125); return '<path d="M' + (x - 25) + " " + H + "q8-" + h * .6 + " 14-" + h + "h22q6 " + h * .4 + " 14 " + h + 'z" fill="#c98a63"/><path d="M' + (x - 20) + " " + (H - h + 5) + "q20-44 40 0z" + '" fill="#5d3348"/><path d="M' + (x - 4) + " " + (H - h * .5) + 'v-12q5-8 10 0v12z" fill="#5d3348"/>'; }),
+    (W, H) => grad("#16244f", "#2b4680", "#7fa3d6") + // karlı köy
+      '<circle cx="' + W * .82 + '" cy="' + H * .14 + '" r="32" fill="#fff6d6"/><circle cx="' + (W * .82 - 9) + '" cy="' + (H * .14 - 5) + '" r="3" fill="#8b7f5a"/><circle cx="' + (W * .82 + 8) + '" cy="' + (H * .14 - 5) + '" r="3" fill="#8b7f5a"/><path d="M' + (W * .82 - 9) + " " + (H * .14 + 8) + 'q9 8 18 0" stroke="#8b7f5a" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      many(Math.ceil(W / 118), (i) => { const x = i * 118 + 8, h = R(48, 74), y = H - 74; return '<rect x="' + x + '" y="' + (y - h) + '" width="82" height="' + (h + 20) + '" fill="' + ["#7a3b4c", "#3f4f86", "#6b5236"][i % 3] + '"/><path d="M' + (x - 9) + " " + (y - h + 3) + "l50-38 50 38z" + '" fill="#fff"/><rect class="twk" style="--d:-' + i + 's" x="' + (x + 13) + '" y="' + (y - h + 18) + '" width="19" height="19" rx="2" fill="#ffd76b"/><rect x="' + (x + 50) + '" y="' + (y - h + 18) + '" width="19" height="19" rx="2" fill="#ffd76b"/>'; }) +
+      '<path d="M0 ' + (H - 82) + "q" + W * .3 + "-22 " + W * .55 + " 0t" + W * .45 + ' 0V' + H + 'H0z" fill="#e8f1ff"/>' +
+      '<g class="sway" style="--t:2s"><g transform="translate(' + W * .9 + "," + (H - 84) + ')"><circle r="25" fill="#fff"/><circle cy="-34" r="17" fill="#fff"/><circle cx="-5" cy="-37" r="2.500" fill="#17203f"/><circle cx="6" cy="-37" r="2.500" fill="#17203f"/><path d="M0-33l-17 4 17 3z" fill="#ff8a2a"/><path d="M-13-47h26M-9-48v-15h18v15z" stroke="#17203f" stroke-width="3" fill="#17203f"/><path d="M-15-21h30" stroke="#ff4d5e" stroke-width="7" stroke-linecap="round"/></g></g>' +
+      many(34, () => { const x = R(-20, W); return mv(x, -12, x + R(-50, 50), H + 12, R(9, 19), R(0, 19), '<circle r="' + R(1.6, 4) + '" fill="#fff" opacity=".8"/>'); })
+  ];
+  function scene(force) {
+    const th = themeOf(level), el = $("scene"); if (th === lastTheme && !force) return;
+    const first = lastTheme < 0 || force; lastTheme = th;
+    const draw = () => { el.innerHTML = cizim[th](innerWidth, innerHeight); el.classList.remove("off"); };
+    if (first) draw(); else { el.classList.add("off"); setTimeout(draw, 350); }
+  }
+  let sizeT = 0; window.addEventListener("resize", () => { clearTimeout(sizeT); sizeT = setTimeout(() => scene(true), 200); });
+
   /* Bölüm sonu konfetisi */
   function confetti() {
     if (calm.matches) return;
@@ -407,6 +551,13 @@
     level = lv; store.set("rt_level", level);
     tubes = reuse ? clone(reuse) : makeLevel(lv);
     startState = clone(tubes);
+    const kind = kindOf(lv), n = tubes.filter((t) => t.length).length;
+    if (!reuse) hid = tubes.map((t) => kind === "gizli" ? Math.max(0, t.length - 1) : 0);
+    clearInterval(clockT); t0 = 0; limit = kind === "hiz" ? 25 + n * 15 : 0; streak = 0; lastDone = -9; tick(); hush(); idle();
+    const yeni = lastTheme >= 0 && lastTheme !== themeOf(lv); scene();
+    if (!reuse && kind === "gizli") toast("Gizli renk bölümü: alttaki renkler üste çıkınca görünür");
+    else if (!reuse && kind === "hiz") toast("Hız bölümü: süre dolmadan bitir, 2 ek yıldız kazan");
+    else if (yeni) toast("Yeni yer: " + SAHNE[themeOf(lv)]);
     history = []; selected = -1; extraUsed = false; won = false;
     $("win").classList.remove("show");
     render();
@@ -414,11 +565,11 @@
   }
 
   function pick(i) {
-    finishPour();
+    finishPour(); idle();
     if (won || i < 0 || i >= tubes.length) return;
     if (selected === -1) {
-      if (!tubes[i].length) return;
-      selected = i; beep(520, .06); render(); return;
+      if (!tubes[i].length) { say(i, "bos"); act(i, "no"); return; }
+      selected = i; beep(520, .06); render(); if (Math.random() < .16) say(i, "sec"); return;
     }
     if (selected === i) { selected = -1; render(); return; }
     const from = selected, to = i;
@@ -427,23 +578,43 @@
     const ok = dst.length < CAP && (dst.length === 0 || dst[dst.length - 1] === c);
     if (!ok) {
       // geçersiz hamlede: dolu/uyumsuz tüpe dokunduysa seçimi oraya taşı
-      selected = tubes[to].length ? to : -1; beep(180, .08, "square"); render(); return;
+      selected = tubes[to].length ? to : -1; beep(180, .08, "square"); beep(140, .12, "square"); render();
+      say(to, dst.length >= CAP ? "dolu" : "renk"); act(to, "no"); return;
     }
     history.push(clone(tubes));
-    const n = applyMove(tubes, from, to);
-    selected = -1; beep(660, .08);
-    pour(from, to, n, COLORS[c], () => { render(); afterMove(); });
+    if (limit && !t0) { t0 = performance.now(); clockT = setInterval(tick, 1000); }
+    const n = applyMove(tubes, from, to); hush();
+    hid[from] = Math.min(hid[from] || 0, Math.max(0, tubes[from].length - 1));
+    selected = -1; for (let q = 0; q < 4; q++) setTimeout(() => beep(420 + q * 70 + Math.random() * 60, .07), 210 + q * 70);
+    const full = dst.length === CAP && dst.every((x) => x === c);
+    if (full) hid[to] = 0;
+    pour(from, to, n, COLORS[c], () => {
+      render();
+      if (full) {
+        const m = history.length; streak = m - lastDone <= 3 ? streak + 1 : 1; lastDone = m;
+        act(to, "party"); [660, 880, 1100].forEach((f, k) => setTimeout(() => beep(f * (1 + streak * .06), .12, "triangle"), k * 70));
+        if (streak > 1) boom("Seri x" + streak + "!"); else say(to, "bitti");
+      }
+      afterMove();
+    });
   }
 
   function afterMove() {
-    if (isSolvedState(tubes)) { won = true; setTimeout(showWin, 350); return; }
+    if (isSolvedState(tubes)) { won = true; clearInterval(clockT); clearTimeout(idleT); setTimeout(showWin, 750); return; }
     if (legalMoves(tubes).length === 0) toast("Hamle kalmadı — geri al ya da yeniden başla");
   }
 
   function showWin() {
     if (window.olc) olc("bolum_bitti", { oyun: "renk-tupleri", bolum: level });
     beep(784, .12); setTimeout(() => beep(988, .16), 120); setTimeout(() => beep(1175, .22), 260);
-    $("winmsg").textContent = "Seviye " + level + " tamam. " + history.length + " hamlede bitirdin.";
+    hush();
+    const m = history.length, alt = runs(startState) - startState.filter((t) => t.length).length;
+    const got = m <= alt + 3 ? 3 : m <= alt * 1.5 + 5 ? 2 : 1, hiz = limit && leftSec() > 0 ? 2 : 0, once = rankOf(stars);
+    stars += got + hiz; store.set("rt_stars", stars); paintStars();
+    $("stars").innerHTML = [1, 2, 3].map((k) => '<svg viewBox="0 0 24 24"' + (k <= got ? ' class="on"' : "") + '><path d="m12 2 3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg>').join("");
+    $("wintitle").textContent = pickOne(["Tertemiz iş!", "Renkler barıştı!", "Tüpler seni alkışlıyor!", "Bölüm tamamlandı!", "Kimya tuttu!", "Bir damla dökmedin!"]);
+    const yer = themeOf(level + 1) !== themeOf(level) ? " Sırada: " + SAHNE[themeOf(level + 1)] + "." : kindOf(level + 1) === "gizli" ? " Sırada gizli renk bölümü var." : kindOf(level + 1) === "hiz" ? " Sırada hız bölümü var." : "";
+    $("winmsg").textContent = m + " hamlede bitirdin." + (hiz ? " Süreye yetiştin: 2 ek yıldız!" : "") + (rankOf(stars) !== once ? " Yeni unvanın: " + rankOf(stars) + "!" : "") + yer;
     $("win").classList.add("show"); confetti();
   }
 
@@ -488,7 +659,7 @@
       afterAd: resumeFromAd,
       adViewed: () => {
         if (window.olc) olc("odul_alindi", { oyun: "renk-tupleri" });
-        extraUsed = true; finishPour(); tubes.push([]); render();
+        extraUsed = true; finishPour(); tubes.push([]); hid.push(0); render();
         $("extra").disabled = true; toast("Ekstra tüp eklendi");
       },
       adDismissed: () => { toast("Ödül için reklamı sonuna kadar izlemelisin"); armRewarded(); },
@@ -544,7 +715,7 @@
   $("undo").onclick = () => {
     finishPour();
     if (!history.length || won) return;
-    tubes = history.pop(); selected = -1; render(); beep(400, .06);
+    tubes = history.pop(); selected = -1; lastDone = -9; render(); beep(400, .06); if (Math.random() < .3) say(Math.floor(Math.random() * tubes.length), "geri");
   };
   $("restart").onclick = () => { finishPour(); if (!won) startLevel(level, startState); };
   $("extra").onclick = () => { if (rewardFn && !extraUsed) { const f = rewardFn; rewardFn = null; $("extra").disabled = true; f(); } };
