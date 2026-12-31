@@ -452,13 +452,16 @@
   function resumeFromAd() { adMuted = false; }
 
   // Bölümler arası geçiş reklamı: doğal geçiş anı (bölüm bitti → sonraki bölüm)
+  // adReady: reklam sistemi gerçekten hazır mı? Değilse hiç beklemeden devam edilir.
+  let adReady = false;
   function interstitialThenNext() {
     const lv = level + 1;
+    if (!adReady) { startLevel(lv); return; }
     $("next").disabled = true;
     // Reklam engelleyici / yüklenmeyen reklam oyunu kilitlemesin
     let gone = false;
     const go = () => { if (gone) return; gone = true; clearTimeout(guard); $("next").disabled = false; startLevel(lv); };
-    const guard = setTimeout(go, 3000);
+    const guard = setTimeout(go, 1500);
     adBreak({
       type: "next",
       name: "next_level",
@@ -473,6 +476,7 @@
     rewardFn = null;
     const b = $("extra");
     b.disabled = true; b.hidden = true; b.textContent = "Ekstra tüp (reklam)";
+    if (!adReady) return;
     adBreak({
       type: "reward",
       name: "extra_tube",
@@ -507,7 +511,7 @@
       closeBtn.dataset.done = "";
       closeBtn.onclick = () => { clearInterval(timer); fake.classList.remove("show"); onClose(closeBtn.dataset.done === "1"); };
     }
-    window.adConfig = function () {};
+    window.adConfig = function (o) { setTimeout(o.onReady, 100); };
     window.adBreak = function (o) {
       if (o.type === "reward") {
         // Gerçek API gibi: reklam hazırsa beforeReward(showAdFn) çağrılır
@@ -529,9 +533,8 @@
         });
       }
     };
-  } else if (typeof window.adConfig === "function") {
-    adConfig({ preloadAdBreaks: "on", sound: "on", onReady: () => {} });
   }
+  adConfig({ preloadAdBreaks: "on", sound: "on", onReady: () => { adReady = true; armRewarded(); } });
 
   /* ---------------- Olaylar ---------------- */
   board.addEventListener("click", (e) => {

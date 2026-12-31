@@ -227,7 +227,7 @@
   }
   function finish() {
     if (won) return; won = true; if (window.olc) olc("bolum_bitti", { oyun: "kelime-cinisi", bolum: level });
-    later(() => { [523, 659, 784, 1047].forEach((f, i) => beep(f, .35, i * .11)); $("winmsg").textContent = L.w.length + " kelimenin hepsini buldun" + (bonus.size ? ", üstüne " + bonus.size + " ek kelime yazdın" : "") + ". Yeni bölüm için 1 ipucu hediye."; $("win").classList.add("show"); $("next").focus({ preventScroll: true }); }, 1000);
+    later(() => { [523, 659, 784, 1047].forEach((f, i) => beep(f, .35, i * .11)); $("winmsg").textContent = L.w.length + " kelimenin hepsini buldun" + (bonus.size ? ", üstüne " + bonus.size + " ek kelime yazdın" : "") + ". Yeni bölüm için 1 ipucu hediye."; $("win").classList.add("show"); $("next").focus({ preventScroll: true }); }, 750);
   }
   function hint() {
     if (won) return;
@@ -270,27 +270,30 @@
   });
 
   /* Reklamlar (Ad Placement API). Onay gelene kadar reklam çıkmaz ve ödül düğmesi gizli kalır. */
-  let more = null;
+  // adReady: reklam sistemi gerçekten hazır mı? Değilse hiç beklemeden devam edilir.
+  let more = null, adReady = false;
   function next() {
-    const lv = level + 1; $("next").disabled = true; let gone = false;
+    const lv = level + 1; if (!adReady) { hints++; start(lv); return; }
+    $("next").disabled = true; let gone = false;
     const go = () => { if (gone) return; gone = true; clearTimeout(g); $("next").disabled = false; hints++; start(lv); };
-    const g = setTimeout(go, 3000);
+    const g = setTimeout(go, 1500);
     adBreak({ type: "next", name: "next_level", beforeAd: () => { clearTimeout(g); adMuted = true; }, afterAd: () => { adMuted = false; }, adBreakDone: go });
   }
   function arm() {
-    more = null; $("more").hidden = true;
+    more = null; $("more").hidden = true; if (!adReady) return;
     adBreak({ type: "reward", name: "extra_hints", beforeReward: (show) => { more = show; $("more").hidden = false; },
       beforeAd: () => { adMuted = true; }, afterAd: () => { adMuted = false; },
       adViewed: () => { if (window.olc) olc("odul_alindi", { oyun: "kelime-cinisi" }); hints += 2; paint(); save(); say("2 ipucu eklendi"); }, adDismissed: () => say("Ödül için reklamı sonuna kadar izle"), adBreakDone: () => {} });
   }
   if (/[?&]reklamtest=1/.test(location.search)) {
-    window.adConfig = () => {};
+    window.adConfig = (o) => setTimeout(o.onReady, 100);
     window.adBreak = (o) => {
       const run = (label, cb) => { let n = 2; $("fakead").classList.add("show"); $("fakeclose").disabled = true; $("fakebox").textContent = label; const t = setInterval(() => { if (--n <= 0) { clearInterval(t); $("fakeclose").disabled = false; } }, 1000); $("fakeclose").onclick = () => { $("fakead").classList.remove("show"); cb(); }; o.beforeAd && o.beforeAd(); };
       if (o.type === "reward") setTimeout(() => o.beforeReward(() => run("Ödüllü reklam", () => { o.adViewed(); o.afterAd(); o.adBreakDone({}); })), 200);
       else run("Geçiş reklamı", () => { o.afterAd(); o.adBreakDone({}); });
     };
-  } else adConfig({ preloadAdBreaks: "on", sound: "on" });
+  }
+  adConfig({ preloadAdBreaks: "on", sound: "on", onReady: () => { adReady = true; arm(); } });
 
   $("more").onclick = () => { const f = more; more = null; $("more").hidden = true; if (f) f(); };
   $("next").onclick = next; $("hint").onclick = hint;
