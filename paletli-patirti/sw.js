@@ -1,5 +1,5 @@
 // Basit servis çalışanı: önce ağ, olmazsa önbellek. Reklam isteklerine karışmaz.
-const CACHE = "paletli-patirti-v1";
+const CACHE = "paletli-patirti-v2";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
