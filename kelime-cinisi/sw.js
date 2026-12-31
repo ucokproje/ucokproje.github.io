@@ -1,5 +1,5 @@
 // Basit servis çalışanı: önce ağ, olmazsa önbellek. Reklam isteklerine karışmaz.
-const CACHE = "kelime-cinisi-v1";
+const CACHE = "kelime-cinisi-v2";
 const FILES = ["./", "./index.html", "./bolumler.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {

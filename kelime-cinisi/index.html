@@ -45,6 +45,7 @@
     background:linear-gradient(145deg, #2f62c9, var(--kobalt) 60%); }
   .c.hint { color:var(--kobalt); background:#d8f1f1; border-color:var(--turkuaz); box-shadow:0 2px 0 #9ad3d5; }
   .c.new { animation:flip .45s backwards cubic-bezier(.3,1.4,.5,1); }
+  .fly { position:fixed; z-index:30; pointer-events:none; }
   .c.ping { animation:ping .4s; }
   @keyframes flip { from { transform:rotateY(90deg) scale(1.15); } }
   @keyframes ping { 50% { transform:scale(1.16); } }
@@ -99,7 +100,7 @@
   </div>
 </div>
 <div class="overlay" id="win"><div class="card"><h2>Pano tamamlandı!</h2><p id="winmsg"></p><button class="btn" id="next">Sonraki bölüm</button></div></div>
-<div class="overlay" id="help"><div class="card"><h2>Nasıl oynanır?</h2><p>Parmağını harflerin üzerinde kaydırarak kelime yaz. Doğru kelime panoya yerleşir.<br><br>Panoda olmayan başka kelimeler de sayılır: her 5 ek kelime 1 ipucu kazandırır.<br><br><b>PC:</b> Harfleri klavyeden yazıp Enter'a bas.<br><br><a href="../gizlilik.html">Gizlilik politikası</a></p><button class="btn" id="helpok">Başla</button></div></div>
+<div class="overlay" id="help"><div class="card"><h2>Nasıl oynanır?</h2><p>Parmağını harflerin üzerinde kaydırarak kelime yaz. Doğru kelime tamamlandığı anda panoya uçar.<br><br>Panoda olmayan başka kelimeler de sayılır: her 5 ek kelime 1 ipucu kazandırır.<br><br><b>PC:</b> Harfleri klavyeden yaz. Ek kelimeler için Enter'a bas.<br><br><a href="../gizlilik.html">Gizlilik politikası</a></p><button class="btn" id="helpok">Başla</button></div></div>
 <div class="overlay" id="fakead"><div class="card"><b>TEST REKLAMI (simülasyon)</b><div id="fakebox"></div><button class="btn" id="fakeclose" disabled>Kapat</button></div></div>
 
 <script src="bolumler.js"></script>
@@ -124,14 +125,16 @@
   const paintMute = () => { $("mute").innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/>' + (muted ? '<path d="m16 9 5 6m0-6-5 6"/>' : '<path d="M15.5 8.5a5 5 0 0 1 0 7M18.500 6a9 9 0 0 1 0 12"/>') + "</svg>"; };
 
   let level = store.get("kc_level", 1), hints = store.get("kc_hints", 3), extras = store.get("kc_extras", 0);
-  let L, letters = [], order = [], cells = {}, found = new Set(), bonus = new Set(), sel = [], won = false, msgT = 0;
+  let L, letters = [], order = [], cells = {}, found = new Set(), bonus = new Set(), sel = [], won = false, down = false, msgT = 0, timers = [];
+  const later = (f, ms) => timers.push(setTimeout(f, ms));
   const cellsOf = (w) => [...w[0]].map((ch, i) => (w[1] + (w[3] ? 0 : i)) + "," + (w[2] + (w[3] ? i : 0)));
   const save = () => { store.set("kc_state", { level, found: [...found], bonus: [...bonus], open: Object.keys(cells).filter((k) => cells[k].open) }); store.set("kc_hints", hints); store.set("kc_extras", extras); };
 
   function start(lv) {
+    timers.forEach(clearTimeout); timers = []; document.querySelectorAll(".fly").forEach((e) => e.remove());
     level = lv; store.set("kc_level", lv); L = BOLUMLER[(lv - 1) % BOLUMLER.length];
     const st = store.get("kc_state", null), same = st && st.level === lv;
-    found = new Set(same ? st.found : []); bonus = new Set(same ? st.bonus : []); sel = []; won = false; cells = {};
+    found = new Set(same ? st.found : []); bonus = new Set(same ? st.bonus : []); sel = []; kept = down = false; won = false; cells = {};
     $("win").classList.remove("show"); $("lvl").textContent = "Bölüm " + lv; $("grid").innerHTML = "";
     for (const w of L.w) cellsOf(w).forEach((k, i) => {
       if (cells[k]) return;
@@ -145,10 +148,11 @@
     say(""); place(); size(); paint(); save(); arm(); if (found.size === L.w.length) finish();
   }
   function openCell(k) { const c = cells[k]; c.open = true; c.e.textContent = up(c.ch); if (!c.on) c.e.classList.add("hint"); }
-  function fill(k, delay) {
+  function fill(k, delay, flown) {
     const c = cells[k]; if (c.on) { c.e.classList.remove("ping"); void c.e.offsetWidth; c.e.classList.add("ping"); return; }
-    c.on = true; openCell(k); c.e.classList.remove("hint"); c.e.classList.add("on");
-    if (delay !== undefined) { c.e.style.animationDelay = delay + "ms"; c.e.classList.add("new"); }
+    c.on = true; c.open = true;
+    const show = () => { openCell(k); c.e.classList.remove("hint"); c.e.classList.add("on"); if (delay !== undefined) c.e.classList.add(flown ? "ping" : "new"); };
+    if (delay) later(show, delay); else show();
   }
   function size() {
     const a = $("area"), g = 4, s = Math.floor(Math.min(54, (a.clientWidth - g * (L.s[0] - 1)) / L.s[0], (a.clientHeight - 12 - g * (L.s[1] - 1)) / L.s[1]));
@@ -166,7 +170,26 @@
   }
   function say(t, cls) { clearTimeout(msgT); $("word").innerHTML = t ? '<b class="' + (cls || "info") + '">' + t + "</b>" : ""; if (t) msgT = setTimeout(() => { $("word").innerHTML = ""; }, 1500); }
 
+  /* Kelime tamamlandığı anda yerine gider, parmağın kalkması beklenmez.
+     Daha uzun bir kelimenin başıysa (anı > anıt) seçim durur, oyuncu kaydırmaya devam edebilir. */
+  let kept = false;
+  const word = () => sel.map((i) => letters[i]).join("");
+  const leads = (p) => L.w.some((x) => !found.has(x[0]) && x[0].startsWith(p));
+  function auto() {
+    const w = word(), t = !won && L.w.find((x) => x[0] === w && !found.has(w)); kept = false;
+    if (!t) return;
+    solve(t, sel.slice());
+    if (!won && leads(w)) { kept = true; const n = sel.length; later(() => { if (kept && !down && sel.length === n) { kept = false; sel = []; paint(); say(""); } }, 900); return; }
+    sel = []; down = false; paint(); say("");
+  }
+  // Dokunarak/klavyeyle yazarken, bulunan kelimenin devamı değilse yeni kelimeye başla
+  function add(i) {
+    if (kept && !down && !leads(word() + letters[i])) sel = [];
+    kept = false; if (sel.includes(i)) return;
+    sel.push(i); beep(330 + sel.length * 45, .08); paint(); auto();
+  }
   function submit() {
+    if (kept) { kept = false; sel = []; paint(); say(""); return; }
     const w = sel.map((i) => letters[i]).join(""); sel = []; paint(); say("");
     if (w.length < 3 || won) return;
     const t = L.w.find((x) => x[0] === w);
@@ -180,15 +203,30 @@
     }
     beep(170, .15); say(up(w), "bad");
   }
-  function solve(t) {
-    found.add(t[0]); cellsOf(t).forEach((k, i) => { fill(k, i * 60); beep(440 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14][i] / 12), .22, i * .06); });
+  /* Harfler çarktan kalkıp panodaki yerine uçar. Oyun durumu hemen değişir, uçuş yalnızca görüntüdür. */
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)"), FLY = 300, GAP = 38;
+  function fly(k, i, src) {
+    const a = document.querySelector('.l[data-i="' + src + '"]').getBoundingClientRect(), b = cells[k].e.getBoundingClientRect(), e = document.createElement("div");
+    e.className = "c on fly"; e.textContent = up(cells[k].ch); e.style.setProperty("--cell", b.width + "px"); e.style.left = b.left + "px"; e.style.top = b.top + "px";
+    document.body.appendChild(e);
+    const dx = a.left + a.width / 2 - b.left - b.width / 2, dy = a.top + a.height / 2 - b.top - b.height / 2;
+    e.animate([{ transform: "translate(" + dx + "px," + dy + "px) scale(1.2)", borderRadius: "50%" }, { transform: "translate(" + dx * .4 + "px," + (dy * .4 - 18) + "px) scale(1.3)", borderRadius: "20%", offset: .55 }, { transform: "none", borderRadius: "5px" }],
+      { duration: FLY, delay: i * GAP, fill: "both", easing: "ease-in" });
+    setTimeout(() => e.remove(), FLY + i * GAP + 20);
+  }
+  function solve(t, src) {
+    const air = !!src && !calm.matches, base = air ? FLY : 0, n = t[0].length;
+    found.add(t[0]); cellsOf(t).forEach((k, i) => {
+      if (air) { fly(k, i, src[i]); if (cells[k].on) later(() => fill(k), base + i * GAP); else fill(k, base + i * GAP, true); } else fill(k, i * 60);
+      beep(440 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14][i] / 12), .22, (base + i * GAP) / 1000);
+    });
     // Kesişimlerle kendiliğinden dolan kelimeler de bulunmuş sayılır
-    L.w.forEach((w) => { if (!found.has(w[0]) && cellsOf(w).every((k) => cells[k].open)) { found.add(w[0]); cellsOf(w).forEach((k, i) => fill(k, i * 60)); } });
+    L.w.forEach((w) => { if (!found.has(w[0]) && cellsOf(w).every((k) => cells[k].open)) { found.add(w[0]); cellsOf(w).forEach((k) => { if (!cells[k].on) fill(k, base + n * GAP); }); } });
     save(); if (found.size === L.w.length) finish();
   }
   function finish() {
     if (won) return; won = true; 
-    setTimeout(() => { [523, 659, 784, 1047].forEach((f, i) => beep(f, .35, i * .11)); $("winmsg").textContent = L.w.length + " kelimenin hepsini buldun" + (bonus.size ? ", üstüne " + bonus.size + " ek kelime yazdın" : "") + ". Yeni bölüm için 1 ipucu hediye."; $("win").classList.add("show"); $("next").focus({ preventScroll: true }); }, 800);
+    later(() => { [523, 659, 784, 1047].forEach((f, i) => beep(f, .35, i * .11)); $("winmsg").textContent = L.w.length + " kelimenin hepsini buldun" + (bonus.size ? ", üstüne " + bonus.size + " ek kelime yazdın" : "") + ". Yeni bölüm için 1 ipucu hediye."; $("win").classList.add("show"); $("next").focus({ preventScroll: true }); }, 1000);
   }
   function hint() {
     if (won) return;
@@ -200,32 +238,34 @@
   }
 
   /* Çark: kaydırarak ya da tek tek dokunarak (son harfe tekrar dokunmak gönderir) */
-  const wheel = $("wheel"); let down = false, moved = false, again = false;
+  const wheel = $("wheel"); let moved = false, again = false;
   const at = (e) => { const r = wheel.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100; return { p: [x, y], i: letters.findIndex((_, i) => { const q = pos(i); return Math.hypot(q[0] - x, q[1] - y) < 13.500; }) }; };
   wheel.addEventListener("pointerdown", (e) => {
     const h = at(e); if (won || h.i < 0) { sel = []; paint(); return; }
     try { wheel.setPointerCapture(e.pointerId); } catch (x) {}
-    down = true; moved = false; again = sel[sel.length - 1] === h.i;
-    if (!sel.includes(h.i)) { sel.push(h.i); beep(330 + sel.length * 45, .08); } paint();
+    again = sel[sel.length - 1] === h.i; moved = false;
+    if (!sel.includes(h.i) || (kept && !again)) add(h.i);
+    down = !!sel.length; paint();
   });
   wheel.addEventListener("pointermove", (e) => {
     if (!down) return; const h = at(e);
     if (h.i >= 0 && h.i !== sel[sel.length - 1]) {
-      if (h.i === sel[sel.length - 2]) sel.pop(); else if (!sel.includes(h.i)) { sel.push(h.i); beep(330 + sel.length * 45, .08); }
       moved = true;
+      if (h.i === sel[sel.length - 2]) { sel.pop(); kept = false; } else if (!sel.includes(h.i)) add(h.i);
     }
-    paint(h.p);
+    if (down) paint(h.p);
   });
   const end = () => { if (!down) return; down = false; if (moved || again) submit(); else paint(); };
   wheel.addEventListener("pointerup", end); wheel.addEventListener("pointercancel", () => { down = false; sel = []; paint(); });
   window.addEventListener("keydown", (e) => {
     if (document.querySelector(".overlay.show") || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === "Enter") { if (sel.length) { e.preventDefault(); submit(); } return; }
-    if (e.key === "Backspace") { sel.pop(); paint(); if (!sel.length) say(""); return; }
+    if (e.key === "Backspace") { sel.pop(); kept = false; paint(); if (!sel.length) say(""); return; }
     if (e.key === "Escape") { sel = []; paint(); say(""); return; }
     if (e.key.length !== 1) return;
-    const c = e.key === "I" ? "ı" : e.key.toLocaleLowerCase("tr"), i = letters.findIndex((x, k) => x === c && !sel.includes(k));
-    if (i >= 0) { sel.push(i); beep(330 + sel.length * 45, .08); paint(); }
+    const c = e.key === "I" ? "ı" : e.key.toLocaleLowerCase("tr"), free = () => letters.findIndex((x, k) => x === c && !sel.includes(k));
+    if (kept && !leads(word() + c)) { sel = []; kept = false; }
+    const i = free(); if (i >= 0) add(i);
   });
 
   /* Reklamlar (Ad Placement API). Onay gelene kadar reklam çıkmaz ve ödül düğmesi gizli kalır. */
