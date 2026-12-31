@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Renk Tüpleri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Renkleri tüplerde sırala. Ücretsiz, indirmeden tarayıcıda oyna.">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Renk Tüpleri">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Google AdSense + H5 Games Ads. Reklam akışını denemek için adrese ?reklamtest=1 ekleyin (simülasyon). -->
+<meta name="google-adsense-account" content="ca-pub-3151616223071022">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3151616223071022" crossorigin="anonymous"></script>
+<script>
+  window.adsbygoogle = window.adsbygoogle || [];
+  var adBreak = adConfig = function (o) { adsbygoogle.push(o); };
+</script>
+
+<style>
+  :root {
+    --bg1: #0f172a;
+    --bg2: #1e293b;
+    --ink: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --seg: min(44px, 7.4vh, 10.5vw);
+    --tw: min(58px, 13.4vw);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: radial-gradient(1200px 800px at 50% -10%, var(--bg2), var(--bg1));
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    touch-action: manipulation;
+    user-select: none; -webkit-user-select: none;
+  }
+  #app {
+    height: 100%; max-width: 760px; margin: 0 auto;
+    display: flex; flex-direction: column;
+    padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 2px 10px;
+  }
+  header h1 { margin: 0; font-size: 1.05rem; letter-spacing: .04em; font-weight: 700; }
+  header .lvl { color: var(--accent); }
+  .iconbtn {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+    color: var(--ink); border-radius: 12px; min-width: 44px; height: 44px;
+    font-size: 1.15rem; cursor: pointer;
+  }
+  .iconbtn:active { transform: scale(.96); }
+
+  #board {
+    flex: 1; display: grid; align-content: center; justify-content: center;
+    grid-template-columns: repeat(var(--cols, 5), var(--tw));
+    gap: 22px 10px; padding: 6px 0 14px;
+  }
+  .tubewrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .tube {
+    position: relative;
+    width: var(--tw); height: calc(var(--seg) * 4 + 14px);
+    border: 2px solid rgba(226,232,240,.55);
+    border-top-color: rgba(226,232,240,.25);
+    border-radius: 8px 8px calc(var(--tw) / 2) calc(var(--tw) / 2);
+    background: rgba(255,255,255,.05);
+    padding: 5px 4px;
+    display: flex; flex-direction: column-reverse; gap: 2px;
+    cursor: pointer;
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .tube.sel { transform: translateY(-16px); box-shadow: 0 10px 24px rgba(56,189,248,.35); border-color: var(--accent); }
+  .tube.done { border-color: rgba(34,197,94,.9); box-shadow: 0 0 14px rgba(34,197,94,.35); }
+  .seg {
+    height: var(--seg); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: calc(var(--seg) * .42); color: rgba(0,0,0,.38); font-weight: 700;
+    animation: pop .18s ease;
+  }
+  .seg:last-child { }
+  @keyframes pop { from { transform: scale(.85); opacity: .5; } to { transform: scale(1); opacity: 1; } }
+  .keyhint { font-size: .72rem; color: var(--muted); display: none; }
+  @media (hover: hover) and (pointer: fine) { .keyhint { display: block; } }
+
+  footer { display: flex; gap: 10px; justify-content: center; padding-top: 6px; flex-wrap: wrap; }
+  .btn {
+    flex: 1 1 0; min-width: 104px; max-width: 220px; height: 50px;
+    border-radius: 14px; border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.08); color: var(--ink);
+    font-size: .95rem; font-weight: 600; cursor: pointer; padding: 0 12px;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn.primary { background: linear-gradient(180deg, #38bdf8, #0ea5e9); color: #04202f; border: none; }
+  .btn.reward { background: linear-gradient(180deg, #fbbf24, #f59e0b); color: #2a1a00; border: none; }
+  [hidden] { display: none !important; }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; filter: grayscale(.4); }
+
+  #toast {
+    position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(20px);
+    background: rgba(15,23,42,.95); border: 1px solid rgba(255,255,255,.15);
+    padding: 10px 16px; border-radius: 12px; font-size: .9rem; opacity: 0;
+    transition: all .25s ease; pointer-events: none; text-align: center; max-width: 90vw;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .overlay {
+    position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    background: rgba(2,6,23,.78); z-index: 50; padding: 20px;
+  }
+  .overlay.show { display: flex; }
+  .card {
+    background: #111c33; border: 1px solid rgba(255,255,255,.14);
+    border-radius: 20px; padding: 26px 22px; text-align: center; max-width: 380px; width: 100%;
+  }
+  .card h2 { margin: 0 0 6px; font-size: 1.5rem; }
+  .card p { margin: 0 0 18px; color: var(--muted); }
+  .stars { font-size: 2rem; letter-spacing: .3rem; margin-bottom: 8px; }
+
+  /* Test reklam simülasyonu (gerçek AdSense kodu açılınca kullanılmaz) */
+  #fakead { z-index: 100; background: #000; }
+  #fakead .card { background: #fff; color: #111; }
+  #fakead .tag { font-size: .7rem; color: #b45309; font-weight: 700; letter-spacing: .08em; }
+  #fakead .box {
+    height: 180px; margin: 12px 0; border-radius: 12px;
+    background: repeating-linear-gradient(45deg,#e5e7eb,#e5e7eb 12px,#f3f4f6 12px,#f3f4f6 24px);
+    display: flex; align-items: center; justify-content: center; color: #6b7280; font-weight: 700;
+  }
+  #fakead .btn { background: #111; color: #fff; max-width: none; }
+  #fakead small { color: #6b7280; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>RENK TÜPLERİ · <span class="lvl" id="lvl">Seviye 1</span></h1>
+    <button class="iconbtn" id="mute" aria-label="Sesi aç/kapat">🔊</button>
+  </header>
+
+  <main id="board" aria-label="Oyun alanı"></main>
+
+  <footer>
+    <button class="btn" id="undo">↶ Geri al</button>
+    <button class="btn" id="restart">⟲ Yeniden başla</button>
+    <button class="btn reward" id="extra" disabled hidden>🎁 Ekstra tüp (reklam)</button>
+  </footer>
+</div>
+
+<div id="toast"></div>
+
+<div class="overlay" id="win">
+  <div class="card">
+    <div class="stars">★★★</div>
+    <h2>Bölüm tamamlandı!</h2>
+    <p id="winmsg"></p>
+    <button class="btn primary" id="next" style="max-width:none;width:100%">Sonraki bölüm</button>
+  </div>
+</div>
+
+<div class="overlay" id="help">
+  <div class="card">
+    <h2>Nasıl oynanır?</h2>
+    <p>Bir tüpe dokun, sonra rengin uygun olduğu başka bir tüpe dokun. Üstteki aynı renkler birlikte aktarılır.
+    Her tüp tek renkle dolunca bölüm biter.<br><br>
+    <b>PC:</b> 1–9 ve 0 tuşları tüp seçer, Z geri alır, R yeniden başlatır.<br><br><a href="../gizlilik.html" style="color:#38bdf8">Gizlilik politikası</a></p>
+    <button class="btn primary" id="helpok" style="max-width:none;width:100%">Başla</button>
+  </div>
+</div>
+
+<div class="overlay" id="fakead">
+  <div class="card">
+    <div class="tag">TEST REKLAMI · SİMÜLASYON</div>
+    <div class="box" id="fakebox">Reklam alanı</div>
+    <small>Gerçek AdSense kodu eklenince burada Google reklamı gösterilir.</small>
+    <div style="height:10px"></div>
+    <button class="btn" id="fakeclose" disabled>Kapat</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ---------------- Ayarlar ---------------- */
+  const CAP = 4;                 // tüp kapasitesi
+  const EXTRA_TUBES = 2;         // başlangıçta boş tüp sayısı
+  const COLORS = ["#ef4444","#f59e0b","#facc15","#22c55e","#06b6d4","#3b82f6","#8b5cf6","#ec4899","#94a3b8","#f97316","#14b8a6","#a3e635"];
+  const GLYPH  = ["●","▲","■","◆","★","♥","✚","✿","☾","⬟","⬢","✦"];   // renk körlüğü için küçük şekiller
+
+  /* ---------------- Yardımcılar ---------------- */
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const clone = (t) => t.map((x) => x.slice());
+  const isSolvedState = (t) => t.every((x) => x.length === 0 || (x.length === CAP && x.every((c) => c === x[0])));
+
+  /* ---------------- Ses ---------------- */
+  let muted = store.get("rt_muted", false);
+  let adMuted = false;
+  let actx = null;
+  function beep(freq, dur, type) {
+    if (muted || adMuted) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.value = 0.05; o.connect(g); g.connect(actx.destination);
+      o.start(); g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
+      o.stop(actx.currentTime + dur);
+    } catch (e) {}
+  }
+  function paintMute() { $("mute").textContent = muted ? "🔇" : "🔊"; }
+
+  /* ---------------- Bölüm üretimi (çözülebilirliği doğrulanır) ---------------- */
+  function legalMoves(t) {
+    const mv = [];
+    for (let i = 0; i < t.length; i++) {
+      if (!t[i].length) continue;
+      const c = t[i][t[i].length - 1];
+      for (let j = 0; j < t.length; j++) {
+        if (i === j || t[j].length >= CAP) continue;
+        if (t[j].length === 0 || t[j][t[j].length - 1] === c) mv.push([i, j]);
+      }
+    }
+    return mv;
+  }
+  function applyMove(t, i, j) {
+    const src = t[i], dst = t[j], c = src[src.length - 1];
+    let k = 0;
+    while (k < src.length && src[src.length - 1 - k] === c) k++;
+    const m = Math.min(k, CAP - dst.length);
+    for (let x = 0; x < m; x++) dst.push(src.pop());
+    return m;
+  }
+  function solvable(start, budget) {
+    const seen = new Set();
+    let nodes = 0;
+    const key = (t) => t.map((x) => x.join(",")).sort().join("|");
+    function dfs(t, depth) {
+      if (isSolvedState(t)) return true;
+      if (++nodes > budget || depth > 160) return false;
+      const k = key(t);
+      if (seen.has(k)) return false;
+      seen.add(k);
+      const moves = legalMoves(t).filter(([i, j]) => {
+        // boş tüpe, zaten tek renkli bir tüpün tamamını taşımak anlamsız
+        if (t[j].length === 0 && t[i].every((c) => c === t[i][0])) return false;
+        return true;
+      });
+      moves.sort((a, b) => (t[b[1]].length ? 1 : 0) - (t[a[1]].length ? 1 : 0));
+      for (const [i, j] of moves) {
+        const n = clone(t);
+        applyMove(n, i, j);
+        if (dfs(n, depth + 1)) return true;
+      }
+      return false;
+    }
+    return dfs(clone(start), 0);
+  }
+  function scramble(n) {
+    // Çözülmüş durumdan, geri yönde rastgele hamlelerle karıştır → baştan çözülebilir
+    const t = [];
+    for (let c = 0; c < n; c++) t.push(new Array(CAP).fill(c));
+    for (let e = 0; e < EXTRA_TUBES; e++) t.push([]);
+    const steps = 140 + n * 24;
+    for (let s = 0; s < steps; s++) {
+      const from = Math.floor(Math.random() * t.length);
+      if (!t[from].length) continue;
+      const x = t[from][t[from].length - 1];
+      const below = t[from].length > 1 ? t[from][t[from].length - 2] : x;
+      if (below !== x) continue;                 // geri hamlenin ileri karşılığı geçerli kalsın
+      const to = Math.floor(Math.random() * t.length);
+      if (to === from || t[to].length >= CAP) continue;
+      t[to].push(t[from].pop());
+    }
+    return t;
+  }
+  function makeLevel(level) {
+    const n = Math.min(3 + Math.floor((level - 1) / 2), COLORS.length - 2);
+    // 1) Tamamen rastgele dağıt, çözücü ile doğrula (daha karışık, daha keyifli bölümler)
+    for (let tries = 0; tries < 30; tries++) {
+      const pool = [];
+      for (let c = 0; c < n; c++) for (let k = 0; k < CAP; k++) pool.push(c);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const t = [];
+      for (let c = 0; c < n; c++) t.push(pool.slice(c * CAP, (c + 1) * CAP));
+      for (let e = 0; e < EXTRA_TUBES; e++) t.push([]);
+      if (isSolvedState(t)) continue;
+      if (solvable(t, 20000)) return t;
+    }
+    // 2) Yedek: çözülmüş durumdan geri hamlelerle karıştır → her zaman çözülebilir
+    return scramble(n);
+  }
+
+  /* ---------------- Oyun durumu ---------------- */
+  let level = store.get("rt_level", 1);
+  let tubes = [], history = [], selected = -1, startState = [], extraUsed = false, won = false;
+  let rewardFn = null;          // beforeReward'dan gelen showAdFn
+
+  const board = $("board");
+  function render() {
+    board.innerHTML = "";
+    // Tüpleri dengeli satırlara böl (ör. 7 tüp → 4+3) ve genişliği ekrana göre ayarla
+    const cols = tubes.length <= 6 ? tubes.length : Math.ceil(tubes.length / 2);
+    board.style.setProperty("--cols", cols);
+    board.style.setProperty("--tw", "min(60px, calc((100vw - 28px - " + ((cols - 1) * 10) + "px) / " + cols + "))");
+    tubes.forEach((t, i) => {
+      const wrap = document.createElement("div"); wrap.className = "tubewrap";
+      const el = document.createElement("div");
+      el.className = "tube" + (i === selected ? " sel" : "") + (t.length === CAP && t.every((c) => c === t[0]) ? " done" : "");
+      el.dataset.i = i;
+      t.forEach((c) => {
+        const s = document.createElement("div"); s.className = "seg";
+        s.style.background = COLORS[c]; s.textContent = GLYPH[c];
+        el.appendChild(s);
+      });
+      wrap.appendChild(el);
+      const hint = document.createElement("div"); hint.className = "keyhint";
+      hint.textContent = i < 9 ? String(i + 1) : i === 9 ? "0" : "";
+      wrap.appendChild(hint);
+      board.appendChild(wrap);
+    });
+    $("lvl").textContent = "Seviye " + level;
+    $("undo").disabled = history.length === 0;
+  }
+  let toastT = 0;
+  function toast(msg) {
+    const el = $("toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function startLevel(lv, reuse) {
+    level = lv; store.set("rt_level", level);
+    tubes = reuse ? clone(reuse) : makeLevel(lv);
+    startState = clone(tubes);
+    history = []; selected = -1; extraUsed = false; won = false;
+    $("win").classList.remove("show");
+    render();
+    armRewarded();
+  }
+
+  function pick(i) {
+    if (won || i < 0 || i >= tubes.length) return;
+    if (selected === -1) {
+      if (!tubes[i].length) return;
+      selected = i; beep(520, .06); render(); return;
+    }
+    if (selected === i) { selected = -1; render(); return; }
+    const from = selected, to = i;
+    const src = tubes[from], dst = tubes[to];
+    const c = src[src.length - 1];
+    const ok = dst.length < CAP && (dst.length === 0 || dst[dst.length - 1] === c);
+    if (!ok) {
+      // geçersiz hamlede: dolu/uyumsuz tüpe dokunduysa seçimi oraya taşı
+      selected = tubes[to].length ? to : -1; beep(180, .08, "square"); render(); return;
+    }
+    history.push(clone(tubes));
+    applyMove(tubes, from, to);
+    selected = -1; beep(660, .08);
+    render();
+    afterMove();
+  }
+
+  function afterMove() {
+    if (isSolvedState(tubes)) { won = true; setTimeout(showWin, 350); return; }
+    if (legalMoves(tubes).length === 0) toast("Hamle kalmadı — geri al ya da yeniden başla");
+  }
+
+  function showWin() {
+    beep(784, .12); setTimeout(() => beep(988, .16), 120); setTimeout(() => beep(1175, .22), 260);
+    $("winmsg").textContent = "Seviye " + level + " tamam. " + history.length + " hamlede bitirdin.";
+    $("win").classList.add("show");
+  }
+
+  /* ---------------- Reklamlar (Ad Placement API) ---------------- */
+  function pauseForAd()  { adMuted = true; }
+  function resumeFromAd() { adMuted = false; }
+
+  // Bölümler arası geçiş reklamı: doğal geçiş anı (bölüm bitti → sonraki bölüm)
+  function interstitialThenNext() {
+    const lv = level + 1;
+    $("next").disabled = true;
+    // Reklam engelleyici / yüklenmeyen reklam oyunu kilitlemesin
+    let gone = false;
+    const go = () => { if (gone) return; gone = true; clearTimeout(guard); $("next").disabled = false; startLevel(lv); };
+    const guard = setTimeout(go, 3000);
+    adBreak({
+      type: "next",
+      name: "next_level",
+      beforeAd: () => { clearTimeout(guard); pauseForAd(); },
+      afterAd: resumeFromAd,
+      adBreakDone: go
+    });
+  }
+
+  // Ödüllü reklam: oyuncu isterse izler, ödül = ekstra boş tüp
+  function armRewarded() {
+    rewardFn = null;
+    const b = $("extra");
+    b.disabled = true; b.hidden = true; b.textContent = "🎁 Ekstra tüp (reklam)";
+    adBreak({
+      type: "reward",
+      name: "extra_tube",
+      beforeReward: (showAdFn) => {
+        rewardFn = showAdFn;
+        if (!extraUsed) { b.disabled = false; b.hidden = false; }
+      },
+      beforeAd: pauseForAd,
+      afterAd: resumeFromAd,
+      adViewed: () => {
+        extraUsed = true; tubes.push([]); render();
+        $("extra").disabled = true; toast("Ekstra tüp eklendi 🎉");
+      },
+      adDismissed: () => { toast("Ödül için reklamı sonuna kadar izlemelisin"); armRewarded(); },
+      adBreakDone: () => {}
+    });
+  }
+
+  /* ---------------- Gerçek API yoksa: test reklamı simülasyonu ---------------- */
+  if (/[?&]reklamtest=1/.test(location.search)) {
+    const fake = $("fakead"), closeBtn = $("fakeclose"), box = $("fakebox");
+    let timer = 0;
+    function showFake(seconds, label, onClose) {
+      fake.classList.add("show"); closeBtn.disabled = true;
+      let left = seconds; box.textContent = label + " (" + left + ")"; closeBtn.textContent = "Kapat";
+      clearInterval(timer);
+      timer = setInterval(() => {
+        left--; box.textContent = label + " (" + Math.max(left, 0) + ")";
+        if (left <= 0) { clearInterval(timer); closeBtn.disabled = false; closeBtn.dataset.done = "1"; }
+      }, 1000);
+      closeBtn.dataset.done = "";
+      closeBtn.onclick = () => { clearInterval(timer); fake.classList.remove("show"); onClose(closeBtn.dataset.done === "1"); };
+    }
+    window.adConfig = function () {};
+    window.adBreak = function (o) {
+      if (o.type === "reward") {
+        // Gerçek API gibi: reklam hazırsa beforeReward(showAdFn) çağrılır
+        setTimeout(() => {
+          o.beforeReward && o.beforeReward(() => {
+            o.beforeAd && o.beforeAd();
+            showFake(3, "Ödüllü video reklam", (completed) => {
+              completed ? o.adViewed && o.adViewed() : o.adDismissed && o.adDismissed();
+              o.afterAd && o.afterAd();
+              o.adBreakDone && o.adBreakDone({ breakType: "reward", breakName: o.name, breakStatus: completed ? "viewed" : "dismissed" });
+            });
+          });
+        }, 300);
+      } else {
+        o.beforeAd && o.beforeAd();
+        showFake(2, "Geçiş reklamı", () => {
+          o.afterAd && o.afterAd();
+          o.adBreakDone && o.adBreakDone({ breakType: o.type, breakName: o.name, breakStatus: "viewed" });
+        });
+      }
+    };
+  } else if (typeof window.adConfig === "function") {
+    adConfig({ preloadAdBreaks: "on", sound: "on", onReady: () => {} });
+  }
+
+  /* ---------------- Olaylar ---------------- */
+  board.addEventListener("click", (e) => {
+    const t = e.target.closest(".tube"); if (!t) return;
+    pick(parseInt(t.dataset.i, 10));
+  });
+  $("undo").onclick = () => {
+    if (!history.length || won) return;
+    tubes = history.pop(); selected = -1; render(); beep(400, .06);
+  };
+  $("restart").onclick = () => { if (!won) startLevel(level, startState); };
+  $("extra").onclick = () => { if (rewardFn && !extraUsed) { const f = rewardFn; rewardFn = null; $("extra").disabled = true; f(); } };
+  $("next").onclick = interstitialThenNext;
+  $("mute").onclick = () => { muted = !muted; store.set("rt_muted", muted); paintMute(); };
+  $("helpok").onclick = () => { $("help").classList.remove("show"); store.set("rt_seen_help", true); };
+  window.addEventListener("keydown", (e) => {
+    if ($("fakead").classList.contains("show") || $("help").classList.contains("show")) return;
+    if ($("win").classList.contains("show")) { if (e.key === "Enter") $("next").click(); return; }
+    const k = e.key.toLowerCase();
+    if (k >= "1" && k <= "9") pick(parseInt(k, 10) - 1);
+    else if (k === "0") pick(9);
+    else if (k === "z") $("undo").click();
+    else if (k === "r") $("restart").click();
+    else if (k === "escape") { selected = -1; render(); }
+  });
+
+  /* ---------------- Başlat ---------------- */
+  paintMute();
+  startLevel(level);
+  if (!store.get("rt_seen_help", false)) $("help").classList.add("show");
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+
+  // Test ve hata ayıklama için (oyunculara etkisi yok)
+  window.__rt = { get tubes() { return tubes; }, get level() { return level; }, makeLevel, solvable, legalMoves, pick, startLevel };
+})();
+</script>
+</body>
+</html>
