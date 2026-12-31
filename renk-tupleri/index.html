@@ -151,6 +151,7 @@
   </footer>
 </div>
 
+<script src="../olcum.js"></script>
 <div id="toast" role="status"></div>
 <canvas id="confetti"></canvas>
 
@@ -440,6 +441,7 @@
   }
 
   function showWin() {
+    if (window.olc) olc("bolum_bitti", { oyun: "renk-tupleri", bolum: level });
     beep(784, .12); setTimeout(() => beep(988, .16), 120); setTimeout(() => beep(1175, .22), 260);
     $("winmsg").textContent = "Seviye " + level + " tamam. " + history.length + " hamlede bitirdin.";
     $("win").classList.add("show"); confetti();
@@ -481,6 +483,7 @@
       beforeAd: pauseForAd,
       afterAd: resumeFromAd,
       adViewed: () => {
+        if (window.olc) olc("odul_alindi", { oyun: "renk-tupleri" });
         extraUsed = true; finishPour(); tubes.push([]); render();
         $("extra").disabled = true; toast("Ekstra tüp eklendi");
       },

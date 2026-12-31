@@ -103,6 +103,7 @@
 <div class="overlay" id="help"><div class="card"><h2>Nasıl oynanır?</h2><p>Parmağını harflerin üzerinde kaydırarak kelime yaz. Doğru kelime tamamlandığı anda panoya uçar.<br><br>Panoda olmayan başka kelimeler de sayılır: her 5 ek kelime 1 ipucu kazandırır.<br><br><b>PC:</b> Harfleri klavyeden yaz. Ek kelimeler için Enter'a bas.<br><br><a href="../gizlilik.html">Gizlilik politikası</a></p><button class="btn" id="helpok">Başla</button></div></div>
 <div class="overlay" id="fakead"><div class="card"><b>TEST REKLAMI (simülasyon)</b><div id="fakebox"></div><button class="btn" id="fakeclose" disabled>Kapat</button></div></div>
 
+<script src="../olcum.js"></script>
 <script src="bolumler.js"></script>
 <script>
 (() => {
@@ -225,7 +226,7 @@
     save(); if (found.size === L.w.length) finish();
   }
   function finish() {
-    if (won) return; won = true; 
+    if (won) return; won = true; if (window.olc) olc("bolum_bitti", { oyun: "kelime-cinisi", bolum: level });
     later(() => { [523, 659, 784, 1047].forEach((f, i) => beep(f, .35, i * .11)); $("winmsg").textContent = L.w.length + " kelimenin hepsini buldun" + (bonus.size ? ", üstüne " + bonus.size + " ek kelime yazdın" : "") + ". Yeni bölüm için 1 ipucu hediye."; $("win").classList.add("show"); $("next").focus({ preventScroll: true }); }, 1000);
   }
   function hint() {
@@ -280,7 +281,7 @@
     more = null; $("more").hidden = true;
     adBreak({ type: "reward", name: "extra_hints", beforeReward: (show) => { more = show; $("more").hidden = false; },
       beforeAd: () => { adMuted = true; }, afterAd: () => { adMuted = false; },
-      adViewed: () => { hints += 2; paint(); save(); say("2 ipucu eklendi"); }, adDismissed: () => say("Ödül için reklamı sonuna kadar izle"), adBreakDone: () => {} });
+      adViewed: () => { if (window.olc) olc("odul_alindi", { oyun: "kelime-cinisi" }); hints += 2; paint(); save(); say("2 ipucu eklendi"); }, adDismissed: () => say("Ödül için reklamı sonuna kadar izle"), adBreakDone: () => {} });
   }
   if (/[?&]reklamtest=1/.test(location.search)) {
     window.adConfig = () => {};
