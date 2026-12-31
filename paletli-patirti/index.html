@@ -194,7 +194,7 @@ let P, E, B, F, X, queue, len, boss, theme, hold = { l: 0, r: 0, f: 0 }, aim = n
 const u = (k) => run.up[k] || 0;
 const st = () => { const w = SILAH[run.w]; const a = 16 * (1 - Math.exp(-(run.as || 0) / 13)); return { w, bu: 1 + .075 * a, dmg: w.dmg * (1 + .28 * u("dmg")) * (1 + .065 * a), cd: w.cd / (1 + .2 * u("rate")), max: 100 + 25 * u("arm"), spd: 165 * (1 + .18 * u("spd")), n: 1 + u("multi"), blast: w.blast * (1 + .3 * u("blast")) * (1 + .03 * a), crit: .12 * u("crit") }; };
 // Dağ gibi inişli çıkışlı arazi: büyük tepeler + küçük tümsekler, her bölümde farklı
-const gy = (x) => { const k = clamp((x - 120) / 620, 0, 1), m = k * k * (3 - 2 * k) * yon[3]; return -m * (205 * Math.sin(x / 560 + yon[0]) - 205 * Math.sin(yon[0]) + 52 * Math.sin(x / 210 + yon[1])) - 7 * Math.sin(x / 74 + yon[2]); }, slope = (x) => Math.atan2(gy(x + 24) - gy(x - 24), 48);
+const gy = (x) => { const k = clamp((x - 120) / 620, 0, 1), m = k * k * (3 - 2 * k) * yon[3]; return -m * (275 * Math.sin(x / 460 + yon[0]) - 275 * Math.sin(yon[0]) + 66 * Math.sin(x / 178 + yon[1])) - 7 * Math.sin(x / 74 + yon[2]); }, slope = (x) => Math.atan2(gy(x + 24) - gy(x - 24), 48);
 const isBoss = (lv) => lv % 5 === 0;
 const zor = (lv) => 1 + .15 * (lv - 1) + .006 * lv * lv;
 
@@ -212,7 +212,7 @@ function plan(lv) {
   return q;
 }
 function begin(lv) {
-  run.lv = G.lv = lv; theme = YER[Math.floor((lv - 1) / 5) % YER.length]; tema(theme); yon = [hash(lv * 3.1) * 1.6 - .5, hash(lv * 5.7) * 6, hash(lv * 9.3) * 6, Math.min(1, .62 + lv * .1) * theme.dag]; HUR = []; ASK = []; G.kurt = 0;
+  run.lv = G.lv = lv; theme = YER[Math.floor((lv - 1) / 5) % YER.length]; tema(theme); yon = [hash(lv * 3.1) * 1.6 - .5, hash(lv * 5.7) * 6, hash(lv * 9.3) * 6, Math.min(1, .74 + lv * .08) * Math.min(1.14, theme.dag)]; HUR = []; ASK = []; G.kurt = 0;
   const s = st(); P = { yon: 1, sok: 0, x: 120, v: 0, hp: clamp(run.hp, s.max * .35, s.max), cd: 0, ang: -.15, rec: 0, hit: 0, sh: 0, burst: 0, bt: 0, wh: 0, pc: [0, .5] };
   E = []; B = []; F = []; X = []; boss = null; queue = plan(lv); len = queue[queue.length - 1].x + 430; G.bos = 0;
   G.cam = P.x - VW * .24; G.cy = gy(P.x); G.slow = 0; G.shake = 0; G.st = "play"; G.won = 0; G.dead = 0; aim = null;
@@ -229,7 +229,7 @@ const TIP = {
   dev: { hp: 34, w: 200, h: 120, spd: 50, cd: 2.05, s: 1, boss: "Koca Bıyık" }
 };
 function spawn(k, x, it) {
-  const t = TIP[k], hp = t.hp * zor(G.lv) * (t.boss ? 1 + (G.lv - 5) * .09 : it ? 2.9 : 1.15);
+  const t = TIP[k], hp = t.hp * zor(G.lv) * (t.boss ? 1 + (G.lv - 5) * .09 : it ? 1.8 : 1.15);
   const e = { k, t, it, x: Math.max(x, G.cam + VW + 70), as: Math.floor(Math.random() * 3), y: k === "ucan" ? -R(170, 235) : 0, vy: 0, hp: t.boss ? hp * kz() : hp, max: t.boss ? hp * kz() : hp, cd: R(1.2, 2.2), hold: t.boss ? Math.min(410, VW * .77 - 112) : Math.min(1, (VW * .77 - 62) / 455) * R(290, 455), ph: R(0, 6), hit: 0, wh: 0, ang: 0, pat: 0, open: 0 };
   E.push(e); if (t.boss) { boss = e; label("BOSS: " + t.boss, 2); }
   return e;
@@ -281,7 +281,7 @@ function word(x, y, w, c = "#ffe15c", z = 1) { add({ k: "t", x, y, w, c, z, t: 0
 /* ---------------- Hasar ---------------- */
 function hurt(e, d, x, y) {
   if (e.fly || e.dead) return;
-  if (e.it && !e.da && !(e.cek > 0)) { d *= .42; if (Math.random() < .5) cal("metal", .3, 1.3); } // kepçe uzaktan geleni sektirir
+  if (e.it && !e.da && !(e.cek > 0)) { d *= .75; if (Math.random() < .4) cal("metal", .3, 1.3); } // kepçe uzaktan geleni biraz keser
   const s = st(); let c = false; if (Math.random() < s.crit) { d *= 2; c = true; }
   e.hp -= d; e.hit = .16; if (d > .3) { add({ k: "fl", x, y, r: 46, t: 0, d: .1 }); for (let i = 0; i < 3; i++) add({ k: "f", x, y, vx: R(-60, 60), vy: R(-90, 0), r: R(12, 22), t: 0, d: R(.25, .45), a: R(0, 6), va: 1, n: i }); puff(x, y, 2, .7); }
   if (c) word(x, y - 26, "x2", "#ffd257", .7);
@@ -313,7 +313,7 @@ function angleTo(x0, y0, x1, y1, v, g) {
 }
 // Arada tepe varsa daha yavaş ya da daha dik atarak aşırtır
 function nisan(x0, y0, x1, y1, w) {
-  if (!w.g) return [Math.atan2(y1 - y0, Math.max(20, x1 - x0)) - (run.w === "fuze" ? .55 : 0), 1];
+  if (!w.g) return [Math.atan2(y1 - y0, Math.max(20, x1 - x0)) - (run.w === "fuze" ? .55 * clamp((x1 - x0 - 170) / 160, 0, 1) : 0), 1];
   const dx = Math.max(20, x1 - x0), dy = y1 - y0, g = w.g; let ilk = null;
   for (const [k, ust] of [[1, 0], [.82, 0], [.68, 0], [.56, 0], [.46, 0], [.6, 1], [.8, 1], [1, 1]]) {
     const v = w.v * k, q = v ** 4 - g * (g * dx * dx - 2 * dy * v * v); if (q < 0) continue; const tn = (v * v + (ust ? 1 : -1) * Math.sqrt(q)) / (g * dx), a = -Math.atan(tn), vx = v * Math.cos(a); if (!ilk) ilk = [a, k];
@@ -325,18 +325,20 @@ const BOY = { top: 66, fuze: 50, tara: 62, lazer: 60, karpuz: 45 };
 const pivot = () => { const a = slope(P.x), X = 18, Y = -45; return [P.x + X * Math.cos(a) - Y * Math.sin(a), gy(P.x) + X * Math.sin(a) + Y * Math.cos(a)]; };
 const muzzle = () => { const [x, y] = pivot(); return [x + Math.cos(P.ang) * BOY[run.w], y + Math.sin(P.ang) * BOY[run.w]]; };
 function shoot() {
-  const s = st(), w = s.w, [mx, my] = muzzle(), n = s.n;
+  const s = st(), w = s.w, [nx, ny] = muzzle(), n = s.n, dip = yakin(), [mx, my] = dip ? pivot() : [nx, ny]; // dibimizdeki tanka namlu ucu taşar, mermi kuleden başlar
   P.rec = 1; snd.atis[run.w]();
-  add({ k: "fl", x: mx, y: my, r: (run.w === "tara" ? 26 : 62) * s.bu, t: 0, d: .09, a: P.ang, na: 1 }); if (run.w !== "lazer") { puff(mx, my, run.w === "tara" ? 1 : 3, .55, "acik"); if (run.w === "top" || run.w === "karpuz") { G.shake = Math.min(9, G.shake + 3); P.v -= 34; } }
+  add({ k: "fl", x: nx, y: ny, r: (run.w === "tara" ? 26 : 62) * s.bu, t: 0, d: .09, a: P.ang, na: 1 }); if (run.w !== "lazer") { puff(nx, ny, run.w === "tara" ? 1 : 3, .55, "acik"); if (run.w === "top" || run.w === "karpuz") { G.shake = Math.min(9, G.shake + 3); P.v -= 34; } }
   for (let i = 0; i < n; i++) {
     const a = P.ang + (i - (n - 1) / 2) * (run.w === "fuze" ? .3 : .085);
     if (run.w === "lazer") {
       const dx = Math.cos(a), dy = Math.sin(a), L = VW; add({ k: "l", x: mx, y: my, x1: mx + dx * L, y1: my + dy * L, t: 0, d: .2, z: (1 + .25 * u("blast")) * s.bu });
-      for (const e of [...E]) { const q = (e.x - mx) * dx + (cy(e) - my) * dy; if (q > 0 && Math.abs((e.x - mx) * dy - (cy(e) - my) * dx) < e.t.h * .5 + 8 * s.bu + 5 * u("blast")) hurt(e, s.dmg, e.x - e.t.w * .5, cy(e)); }
+      for (const e of [...E]) { const q = (e.x - mx) * dx + (cy(e) - my) * dy; if (q > 0 && Math.abs((e.x - mx) * dy - (cy(e) - my) * dx) < e.t.h * (e === dip ? .9 : .5) + 8 * s.bu + 5 * u("blast")) hurt(e, s.dmg, e.x - e.t.w * .5, cy(e)); }
       for (const b of B) if (b.roll) { const q = (b.x - mx) * dx + (b.y - my) * dy; if (q > 0 && Math.abs((b.x - mx) * dy - (b.y - my) * dx) < 28) { b.hp -= s.dmg; if (b.hp <= 0) { b.t = 99; blast(b.x, b.y, .6); } } }
     } else B.push({ me: true, k: run.w, x: mx, y: my, vx: Math.cos(a) * w.v * (P.vk || 1), vy: Math.sin(a) * w.v * (P.vk || 1), g: w.g, r: w.r * s.bu, bu: s.bu, dmg: s.dmg, blast: s.blast, t: 0, tr: 0 });
   }
 }
+// Yokuşta eğik duran tankın gövdesine göre isabet
+function degdi(e, x, y, r) { const a = e.k === "ucan" || e.y < -5 ? 0 : slope(e.x), dx = x - e.x, dy = y - gy(e.x) - e.y, lx = dx * Math.cos(a) + dy * Math.sin(a), ly = dy * Math.cos(a) - dx * Math.sin(a), h = e.t.h; return Math.abs(lx) < e.t.w * .52 + r && ly > -h * (e.it ? 1.3 : 1.14) - r && ly < h * .14 + r; }
 function boomAt(b, hitE) {
   if (b.k === "tara" || b.k === "cek" || !b.blast) { if (hitE) hurt(hitE, b.dmg, b.x, b.y); else puff(b.x, b.y, 1, .35, "toz"); return; }
   add({ k: "fl", x: b.x, y: b.y, r: b.blast * 1.2, t: 0, d: .12 }); for (let i = 0; i < 5; i++) add({ k: "f", x: b.x, y: b.y, vx: R(-90, 90), vy: R(-120, 10), r: b.blast * R(.3, .5), t: 0, d: R(.25, .5), a: R(0, 6), va: 1, n: i % 4 }); if (!hitE) puff(b.x, b.y, 4, .8, "toz"); puff(b.x, b.y, 2, .8);
@@ -349,16 +351,16 @@ function lob(x0, y0, x1, T, d, r) { const g = 620, y1 = gy(x1); B.push({ me: fal
 const kz = () => 1 - .09 * Math.min(4, run.kz || 0), guc = () => (11 + G.lv * .75) * kz();
 
 /* Kepçeli tank: yaklaşır, dayanır, bizi geri iter; biraz sonra çekilip yeniden yüklenir */
-const temas = (e) => e.t.w * .5 + 82;
+const temas = (e) => (e.t.w * .5 + 82) * Math.cos(slope((e.x + P.x) / 2)), yakin = () => E.find((e) => e.it && !e.fly && !e.dead && e.x - P.x < temas(e) + 34);
 function iten(e, dist, dt) {
   const D0 = temas(e), eski = e.x; e.cek = Math.max(0, (e.cek || 0) - dt); if (G.dead) return;
-  if (e.cek > 0) e.x += (dist < D0 + 130 ? 90 : 0) * dt;
+  if (e.cek > 0) e.x += (dist < D0 + 190 ? 120 : 0) * dt;
   else if (dist > D0 + 1.5) { e.x = Math.max(P.x + D0, e.x - e.t.spd * (e.k === "sisko" ? 1.4 : 1) * (dist > 330 ? 2.3 : 1.7) * dt); e.da = 0; }
   else {
-    if (!e.da) { ouch(guc() * .3); cal("metal", .8, R(.6, .75)); G.shake = Math.min(12, G.shake + 6); for (let i = 0; i < 9; i++) add({ k: "k", x: P.x + 76, y: gy(P.x + 76) - R(18, 46), vx: R(-240, 160), vy: R(-300, -40), t: 0, d: R(.2, .45), c: "#ffe2a0" }); }
+    if (!e.da) { ouch(guc() * .22); cal("metal", .8, R(.6, .75)); G.shake = Math.min(12, G.shake + 6); for (let i = 0; i < 9; i++) add({ k: "k", x: P.x + 76, y: gy(P.x + 76) - R(18, 46), vx: R(-240, 160), vy: R(-300, -40), t: 0, d: R(.2, .45), c: "#ffe2a0" }); }
     e.da = (e.da || 0) + dt; const guclu = e.k === "sisko" ? 1.25 : 1, dir = hold.r - hold.l; // direnirsen yavaş, durursan hızlı kayarsın
-    P.x = Math.max(62, P.x - (dir > 0 ? 30 : 72) * guclu * dt); P.v = Math.min(P.v, 40); e.x = P.x + D0; if (Math.random() < dt * 26) puff(P.x + R(-60, 50), gy(P.x) - 3, 1, .45, "toz"); if (Math.random() < dt * 9) add({ k: "k", x: P.x + 74, y: gy(P.x + 74) - R(20, 44), vx: R(-160, 60), vy: R(-200, -30), t: 0, d: .25, c: "#ffd98a" });
-    if (e.da > 2.4) { e.da = 0; e.cek = R(1.5, 2.3); P.v = -190; G.shake = Math.min(12, G.shake + 5); cal("metal", .7, .7); }
+    P.x = Math.max(62, P.x - (dir > 0 ? 14 : 46) * guclu * dt); P.v = Math.min(P.v, 40); e.x = P.x + D0; if (Math.random() < dt * 26) puff(P.x + R(-60, 50), gy(P.x) - 3, 1, .45, "toz"); if (Math.random() < dt * 9) add({ k: "k", x: P.x + 74, y: gy(P.x + 74) - R(20, 44), vx: R(-160, 60), vy: R(-200, -30), t: 0, d: .25, c: "#ffd98a" });
+    if (e.da > 1.1) { e.da = 0; e.cek = R(2.8, 3.8); P.v = -70; G.shake = Math.min(12, G.shake + 5); cal("metal", .7, .7); }
   }
   e.wh += e.x - eski;
 }
@@ -430,7 +432,7 @@ function step(dt) {
   G.bos = clear && !dir && !G.won && !G.dead ? G.bos + dt : 0;
   if (Math.abs(P.v) > 50 && Math.random() < dt * 22) puff(P.x - 52 * Math.sign(P.v), gy(P.x - 52 * Math.sign(P.v)) - 3, 1, .38, "toz"); if (Math.random() < dt * (4 + Math.abs(P.v) * .05)) puff(P.x - 62, gy(P.x) - 26 + sl * -60, 1, .22, "duman");
   P.hit = Math.max(0, P.hit - dt); P.sh = Math.max(0, P.sh - dt); P.rec = Math.max(0, P.rec - dt * 5); P.cd -= dt;
-  const T = target(P.x), [pvx, my] = pivot(); let want2 = sl - .1; P.vk = 1;
+  const T = yakin() || target(P.x), [pvx, my] = pivot(); let want2 = sl - .1; P.vk = 1;
   if (aim && !aim.off) { const ax = aim.x / S + G.cam, ay = (aim.y - GY) / S + G.cy; [want2, P.vk] = nisan(pvx, my, ax, ay, s.w); }
   else if (T) { const lead = run.w === "lazer" ? 0 : (T.x - P.x) / Math.max(300, s.w.v) ; [want2, P.vk] = nisan(pvx, my, T.x - (T.x - P.x > T.hold + 40 ? T.t.spd * lead : 0), cy(T), s.w); }
   P.ang = lerp(P.ang, clamp(want2, sl - 1.35, sl + .8), Math.min(1, dt * 16));
@@ -444,8 +446,8 @@ function step(dt) {
   for (let i = B.length - 1; i >= 0; i--) {
     const b = B[i]; if (!b) continue; b.t += dt; let end = false;
     if (b.me && b.k === "fuze") {
-      const q = target(b.x), v = Math.min(620, 330 + b.t * 420); let a = Math.atan2(b.vy, b.vx);
-      if (q) { let d = Math.atan2(Math.min(cy(q), q.x - b.x > 110 ? gy(b.x + 90) - 46 : 1e9) - b.y, q.x - b.x > 110 ? Math.min(q.x - b.x, 220) : q.x - b.x) - a; d = Math.atan2(Math.sin(d), Math.cos(d)); const m = (b.t < .12 ? 0 : 5.5) * dt; a += clamp(d, -m, m); }
+      const q = yakin() || target(b.x), v = Math.min(620, 330 + b.t * 420); let a = Math.atan2(b.vy, b.vx);
+      if (q) { let d = Math.atan2(Math.min(cy(q), q.x - b.x > 110 ? gy(b.x + 90) - 46 : 1e9) - b.y, q.x - b.x > 110 ? Math.min(q.x - b.x, 220) : q.x - b.x) - a; d = Math.atan2(Math.sin(d), Math.cos(d)); const m = (b.t < .1 ? 0 : 6.5) * dt; a += clamp(d, -m, m); }
       b.vx = Math.cos(a) * v; b.vy = Math.sin(a) * v; if ((b.tr -= dt) <= 0) { b.tr = .025; add({ k: "s", x: b.x, y: b.y, vx: R(-10, 10), vy: R(-10, 10), r: R(6, 10), t: 0, d: .7, a: R(0, 6), va: 0, n: Math.floor(R(0, 4)), c: "acik" }); }
     }
     b.vy += (b.g || 0) * dt; b.x += b.vx * dt; b.y += b.vy * dt;
@@ -454,8 +456,8 @@ function step(dt) {
       for (const m of B) if (m.me && Math.hypot(m.x - b.x, m.y - b.y) < b.r + m.r + 6) { m.t = 99; b.hp -= m.dmg; add({ k: "r", x: m.x, y: m.y, r: 24, t: 0, d: .2 }); if (b.hp <= 0) { end = true; blast(b.x, b.y, .7); } }
       if (b.x < G.cam - 80 || b.t > 14) end = true;
     } else if (b.me) {
-      for (const e of E) { if (e.fly || e.dead || e === b.skip) continue; if (Math.abs(b.x - e.x) < e.t.w * .5 + b.r && Math.abs(b.y - cy(e)) < e.t.h * .62 + b.r) { boomAt(b, e); end = true; break; } }
-      if (!end && b.y > gy(b.x) - 2) { boomAt(b, null); end = true; }
+      for (const e of E) { if (e.fly || e.dead || e === b.skip) continue; if (degdi(e, b.x, b.y, b.r)) { boomAt(b, e); end = true; break; } }
+      if (!end && b.t > .05 && b.y > gy(b.x) - 2) { boomAt(b, null); end = true; }
       if (b.x > G.cam + VW + 90 || b.x < G.cam - 60 || b.t > 6 || b.y < G.cy - 1700) end = true;
     } else {
       const hitP = Math.abs(b.x - P.x) < 50 && b.y > gy(P.x) - 60 && b.y < gy(P.x) + 5;
@@ -468,7 +470,8 @@ function step(dt) {
   if (!G.won && !G.dead && !queue.length && !E.length && P.x > len - 60) { G.won = 1.5; conf(P.x + 60, gy(P.x) - 120); snd.zafer(); label(one(["Temiz iş!", "Yol açıldı!", "Müthişsin!", "Paletine sağlık!"]), 1.1); }
   if (G.won) { G.won -= dt; if (G.won <= 0) { G.st = "choose"; run.hp = Math.min(s.max, P.hp + s.max * .12); choose(); } }
   G.bak = lerp(G.bak || .24, P.yon < 0 && !live.some((e) => e.x < P.x + VW) ? .62 : .24, Math.min(1, dt * 2)); G.cam = lerp(G.cam, P.x - VW * G.bak, Math.min(1, dt * 6));
-  G.cy = lerp(G.cy, gy(P.x) * .55 + gy(P.x + 230) * .45, Math.min(1, dt * 4));
+  // Dik arazide kamera hem bizi hem en yakın düşmanı kadrajda tutar
+  { const yd = target(P.x), g = gy(P.x); let y = g * .55 + gy(P.x + 230) * .45; if (yd) { const q = gy(yd.x) + Math.min(0, yd.y), ust = GY / S - 130, alt = (H - GY) / S - 26; y = Math.max(y, Math.max(q, g) - alt); y = Math.min(y, Math.min(q, g) + ust); } y = clamp(y, g - (H - GY) / S + 40, g + GY / S - 150); G.cy = lerp(G.cy, y, Math.min(1, dt * 4)); }
 }
 function conf(x, y) { for (let i = 0; i < 46; i++) add({ k: "c", x, y, vx: R(-280, 280), vy: R(-420, -60), a: R(0, 6), t: 0, d: R(1.6, 2.8), c: one(["#ff5d73", "#ffd23f", "#4fc3f7", "#8be36b", "#c792ff"]) }); }
 
@@ -550,7 +553,7 @@ function fxr(n, x, y, r, a, al) { const q = AT && AT[n], i = q && hazir(q[0]); i
 function draw() {
   c.setTransform(D, 0, 0, D, 0, 0); const T = theme || YER[0], gk = hazir("gok_" + (T.gok || T.f)); c.fillStyle = "#9db7cf"; c.fillRect(0, 0, W, H);
   const k = calm.matches ? 0 : G.shake, sx = R(-k, k) * .5, sy = R(-k, k) * .5;
-  if (gk) { const z = Math.max(W * 1.15 / gk.width, GY * 1.25 / gk.height); c.drawImage(gk, -((G.cam * .02 * S) % (gk.width * z - W || 1)), GY * 1.02 - gk.height * z + Math.max(0, -G.cy * .04), gk.width * z, gk.height * z); }
+  if (gk) { const z = Math.max(W * 1.15 / gk.width, GY * 1.25 / gk.height); c.drawImage(gk, -((G.cam * .02 * S) % (gk.width * z - W || 1)), GY * 1.02 - gk.height * z + Math.max(0, -G.cy * .04), gk.width * z, gk.height * z);  const ya = GY * 1.02 + Math.max(0, -G.cy * .04), yb = ya - 28 * z; if (yb < H) { c.save(); c.beginPath(); c.rect(0, yb, W, H - yb); c.clip(); c.translate(0, 2 * yb); c.scale(1, -1); c.drawImage(gk, -((G.cam * .02 * S) % (gk.width * z - W || 1)), ya - gk.height * z, gk.width * z, gk.height * z); c.restore(); } }
   c.translate(sx, GY + sy); c.scale(S, S); c.translate(-G.cam, -G.cy); const alt = ALT[T.f];
   let al = 0; if (G.st === "menu") al = 20; else for (let x = G.cam - 20; x < G.cam + VW + 60; x += 40) al = Math.max(al, gy(x) - G.cy); serit(hazir(T.f + "_uzak"), .1, Math.max(6, al * .8 - 70) - G.cy * .03, alt[0], 1.15); serit(hazir(T.f + "_orta"), .3, al + 8, alt[1], .95);
   if (P && G.st !== "menu") { if (!PB || PB.lv !== G.lv || PB.len !== len) { PB = bitkiler(T); PB.on = onBitki(T); PB.lv = G.lv; PB.len = len; } for (const b of PB) if (b[1] > G.cam - 160 && b[1] < G.cam + VW + 160) spr(b[0], b[1], gy(b[1]) + b[4] * .8 - 6, b[2], slope(b[1]) * (b[0].startsWith("ka") || b[0].startsWith("cali") ? .8 : .1), b[3]); }
@@ -714,7 +717,7 @@ async function yukle() {
   document.addEventListener("pointerdown", audio, { once: true }); menu(); $("yuk").classList.add("bitti"); window.__hazir = true; requestAnimationFrame(frame);
 }
 yukle();
-window.__pp = { MP, haritaAc, haritaCiz, haritaAdim, IMG, G, step, begin, take, st, draw, spawn, get P() { return P; }, get E() { return E; }, get B() { return B; }, get run() { return run; }, set run(v) { run = v; }, hold, SILAH, get ASK() { return ASK; }, gy, slope, get len() { return len; }, get qn() { return queue.length; }, SES, get dongu() { return dongu; } };
+window.__pp = { MP, haritaAc, haritaCiz, haritaAdim, IMG, G, step, begin, take, st, draw, spawn, get P() { return P; }, get E() { return E; }, get B() { return B; }, get run() { return run; }, set run(v) { run = v; }, hold, SILAH, get ASK() { return ASK; }, gy, slope, get len() { return len; }, get qn() { return queue.length; }, get queue() { return queue; }, SES, get dongu() { return dongu; } };
 })();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
