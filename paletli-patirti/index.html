@@ -94,21 +94,18 @@
   .ov.show { display:grid; place-items:center; } .ov.koyu { background:rgba(12,14,9,.68); }
   .kutu { width:min(940px,100%); min-width:0; text-align:center; }
   .koyu .kutu { width:min(480px,100%); background:#20251a; border:1px solid var(--cizgi); border-radius:16px; padding:24px 20px; }
-  h1 { margin:0; font-size:clamp(2.3rem,11.6vw,6.4rem); line-height:.86; font-weight:800; text-transform:uppercase; letter-spacing:-.01em; text-shadow:0 3px 0 rgba(0,0,0,.4),0 0 34px rgba(0,0,0,.5); }
+  h1 { margin:0; font-size:clamp(2.2rem,10.8vw,5.6rem); line-height:.86; font-weight:800; text-transform:uppercase; letter-spacing:-.01em; text-shadow:0 3px 0 rgba(0,0,0,.4),0 0 34px rgba(0,0,0,.5); }
   h2 { margin:0 0 4px; font-size:2.1rem; font-weight:800; line-height:1; } .kutu p { margin:0 0 16px; font-weight:500; font-size:1.2rem; line-height:1.25; }
-  #menu p { margin:14px 0 10px; font-weight:700; font-size:1.3rem; text-shadow:0 1px 4px #000; }
-  #silah { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
-  .w { background:var(--panel); border:2px solid var(--cizgi); border-radius:14px; padding:6px 8px 10px; display:flex; flex-direction:column; align-items:center; line-height:1.15; min-width:0; }
-  .w canvas { width:100%; max-width:170px; height:auto; } .w b { font-size:1.25rem; font-weight:800; } .w span { font-size:1.02rem; font-weight:500; }
-  .w[aria-pressed=true] { border-color:var(--pirinc); background:rgba(74,60,22,.92); }
+  #menu { background:linear-gradient(rgba(14,17,10,.25),rgba(14,17,10,0) 26%,rgba(14,17,10,0) 62%,rgba(14,17,10,.72)); touch-action:pan-y; } #menu.show { display:block; } #menu .kutu { margin:0 auto; min-height:100%; display:flex; flex-direction:column; }
+  #sahne { position:relative; flex:1 1 auto; min-height:190px; cursor:grab; } .ok2 { position:absolute; top:50%; transform:translateY(-50%); width:48px; height:64px; padding:0; display:grid; place-items:center; border:0; border-radius:12px; background:rgba(24,28,19,.55); } #sol2 { left:0; } #sag2 { right:0; } .ok2 svg { width:30px; height:30px; stroke-width:3; }
+  #silah { display:flex; justify-content:center; gap:2px; margin:2px 0 10px; } .w { width:34px; height:34px; padding:0; border:0; background:none; display:grid; place-items:center; } .w::before { content:""; width:12px; height:12px; border-radius:50%; background:rgba(243,239,226,.5); box-shadow:0 1px 3px rgba(0,0,0,.6); } .w[aria-pressed=true]::before { width:18px; height:18px; background:var(--pirinc); }
   .btn { display:block; width:100%; max-width:340px; margin:0 auto; min-height:58px; padding:8px 18px; border-radius:12px; border:0; background:var(--ates); color:#fff; font-size:1.5rem; font-weight:800; letter-spacing:.02em; }
   .btn:active { filter:brightness(1.2); } .btn + .btn { margin-top:12px; } .btn.ikinci { background:rgba(243,239,226,.14); color:var(--ink); font-size:1.15rem; min-height:46px; } .btn.odul { background:var(--pirinc); color:#1c1608; }
-  #nasil { margin:16px auto 0; font-size:1.08rem; font-weight:500; line-height:1.3; max-width:600px; text-shadow:0 1px 3px #000; } #nasil a { color:var(--pirinc); }
+  #nasil summary { cursor:pointer; padding:8px; font-weight:700; } #nasil { margin:8px auto 0; font-size:1.08rem; font-weight:500; line-height:1.3; max-width:600px; text-shadow:0 1px 3px #000; } #nasil a { color:var(--pirinc); }
   #kart { display:grid; gap:10px; }
   .k { display:flex; align-items:center; gap:14px; text-align:left; background:rgba(243,239,226,.08); border:2px solid var(--cizgi); border-radius:14px; padding:12px 14px; min-width:0; }
   .k:hover, .k:active { border-color:var(--pirinc); } .k svg { width:50px; height:50px; padding:10px; border-radius:10px; background:var(--pirinc); color:#1c1608; flex:none; } .k b { display:block; font-size:1.35rem; font-weight:800; line-height:1.1; } .k span { font-weight:500; font-size:1.1rem; line-height:1.2; } .k i { display:block; font-style:normal; letter-spacing:3px; color:var(--pirinc); font-size:.85rem; }
-  @media (max-width:720px) { #silah { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .w:last-child:nth-child(odd) { grid-column:1/-1; flex-direction:row; flex-wrap:wrap; justify-content:center; column-gap:10px; } .w:last-child canvas { max-width:112px; } .w canvas { max-width:132px; } .w:last-child span { flex-basis:100%; } #nasil { font-size:1rem; } }
-  @media (max-height:480px) { h1 { font-size:2.7rem; } #menu p { margin:6px 0; } .w canvas { max-width:96px; } #silah { margin-bottom:10px; } #kart { grid-template-columns:repeat(3,minmax(0,1fr)); } #sec .kutu { width:min(780px,100%); padding:14px; } .k { flex-direction:column; text-align:center; gap:6px; } .k svg { width:42px; height:42px; } }
+  @media (max-height:480px) { h1 { font-size:2.7rem; } #sahne { min-height:150px; } #silah { margin:0; } .dug { display:flex; gap:10px; justify-content:center; } .dug .btn { margin:0; min-height:46px; max-width:260px; font-size:1.2rem; } #nasil { margin-top:8px; } #kart { grid-template-columns:repeat(3,minmax(0,1fr)); } #sec .kutu { width:min(780px,100%); padding:14px; } .k { flex-direction:column; text-align:center; gap:6px; } .k svg { width:42px; height:42px; } }
   @media (prefers-reduced-motion:reduce) { #label.go { animation-duration:1.2s; animation-timing-function:steps(1); } #pad #sag.parla { animation:none; background:var(--pirinc); color:#1c1608; } }
 </style>
 </head>
@@ -122,7 +119,7 @@
 <div id="pad"><div><button id="sol" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="sag" aria-label="İleri"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button id="ates">ATEŞ</button></div>
 <button id="ozel" aria-label="Hava saldırısı"><svg viewBox="0 0 24 24"><path d="M12 2.5c1 0 1.6 1.4 1.6 3.4v3.4l7 5v2l-7-2.2v3.8l2.2 1.8v1.6L12 20.3l-3.8 1v-1.6l2.2-1.8v-3.8l-7 2.2v-2l7-5V5.900c0-2 .6-3.400 1.600-3.400z"/></svg></button>
 <div id="label" aria-hidden="true"></div><div id="toast" role="status"></div>
-<div class="ov" id="menu"><div class="kutu"><h1>Paletli Patırtı</h1><p>Silahını seç</p><div id="silah"></div><button class="btn" id="bas">Başla</button><button class="btn ikinci" id="garajb">Garaj <span class="kes"><em class="pul"></em><span id="menupara">0</span></span></button><button class="btn ikinci" id="sifir" hidden>Baştan başla</button><div id="nasil">Sağ okla ilerle, sol okla geri dön. ATEŞ'e basılı tut, tank kendi nişan alır; elle nişan için ekrana dokun. Kırmızı işaretten kaç. Yeşil halkaya düşen askeri yakala: mermin büyür. Sarı kepçeli tank seni geri iter: ileri basarak diren, yakından vur. Patlayan tanklardan düşen yeşil kutu can verir. Dolan uçak düğmesi hava saldırısı çağırır. Bilgisayarda A, D, E ve fare. <a href="../gizlilik.html">Gizlilik</a></div></div></div>
+<div class="ov" id="menu"><div class="kutu"><h1>Paletli Patırtı</h1><div id="sahne"><button id="sol2" class="ok2" aria-label="Önceki tank"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button><button id="sag2" class="ok2" aria-label="Sonraki tank"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div><div id="silah" role="group" aria-label="Tankını seç"></div><div class="dug"><button class="btn" id="bas">Başla</button><button class="btn ikinci" id="garajb">Garaj <span class="kes"><em class="pul"></em><span id="menupara">0</span></span></button><button class="btn ikinci" id="sifir" hidden>Baştan başla</button></div><details id="nasil"><summary>Nasıl oynanır?</summary>Sağ okla ilerle, sol okla geri dön. ATEŞ'e basılı tut, tank kendi nişan alır; elle nişan için ekrana dokun. Kırmızı işaretten kaç. Yeşil halkaya düşen askeri yakala: mermin büyür. Sarı kepçeli tank seni geri iter: ileri basarak diren, yakından vur. Patlayan tanklardan düşen yeşil kutu can verir. Dolan uçak düğmesi hava saldırısı çağırır. Bilgisayarda A, D, E ve fare. <a href="../gizlilik.html">Gizlilik</a></details></div></div>
 <div class="ov koyu" id="sec"><div class="kutu" id="seck"><h2 id="secb"></h2><b id="odul"></b><p id="secs"></p><div id="kart"></div></div></div>
 <div class="ov koyu" id="garaj"><div class="kutu genis"><div class="gust"><h2>Garaj</h2><span class="kes"><em class="pul"></em><span id="cuzdan">0</span></span></div><canvas id="vitrin" width="640" height="300" aria-label="Seçilen tank"></canvas><div id="govdeler"></div><div id="renkler"></div><button class="btn" id="al"></button><button class="btn odul" id="parareklam" hidden>Reklam izle, 100 para kazan</button><button class="btn ikinci" id="garajk">Geri</button></div></div>
 <div class="ov koyu" id="ol"><div class="kutu"><h2 id="olt"></h2><p>Geliştirmelerin duruyor, kaldığın bölümden devam.</p><button class="btn odul" id="dirilt" hidden>Reklam izle, olduğun yerden kalk</button><button class="btn" id="tekrar">Bölümü tekrar oyna</button><button class="btn ikinci" id="ana2">Silah değiştir</button></div></div>
@@ -158,7 +155,7 @@ function audio() {
   } catch (e) { return null; }
 }
 function coz() { for (const n of SESLER) if (HAM[n] && !SES[n]) { const b = HAM[n]; HAM[n] = 0; try { ac.decodeAudioData(b, (x) => { SES[n] = x; if (n === "motor" || n === "palet" || n === "heli") donguKur(); }, () => {}); } catch (e) {} } }
-function cal(n, v = 1, hiz = 1) { if (muted || adMuted || G.sim || !ac || !SES[n]) return 0; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = SES[n]; s.playbackRate.value = hiz; g.gain.value = v; s.connect(g); g.connect(ana); s.start(); return SES[n].duration / hiz; }
+function cal(n, v = 1, hiz = 1) { if (muted || adMuted || G.sim || !ac || !SES[n]) return 0; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = SES[n]; s.playbackRate.value = hiz; g.gain.value = v * (G.demo ? .4 : 1); s.connect(g); g.connect(ana); s.start(); return SES[n].duration / hiz; }
 function donguKur() { if (dongu || !SES.motor || !SES.palet || !SES.heli) return; dongu = {}; for (const [n, p] of [["motor", 1.2], ["palet", 1], ["heli", .84]]) { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = SES[n]; s.loop = true; s.loopStart = .12; s.loopEnd = .12 + p; g.gain.value = 0; s.connect(g); g.connect(ana); s.start(); dongu[n] = [s, g]; } }
 function motorSes() {
   if (!dongu) return; const mp = G.st === "map", on = !muted && !adMuted && (mp ? MP.v > .05 : G.st === "play" && !G.dead), v = mp ? MP.v : P ? Math.abs(P.v) / 165 : 0, t = ac.currentTime, yok = P && !mp ? clamp(slope(P.x) * -Math.sign(P.v || 1), -.5, .6) : 0;
@@ -177,13 +174,13 @@ const SILAH = {
   fuze: { ad: "Güdümlü Füze", not: "Düşmanı kendi bulur", dmg: 1.05, cd: .85, v: 430, g: 0, blast: 58, r: 8 },
   tara: { ad: "Takırtı", not: "Üçlü seri atış", dmg: .4, cd: .56, v: 1050, g: 420, blast: 0, r: 4 },
   lazer: { ad: "Işın Topu", not: "Sıradaki herkesi deler", dmg: 1, cd: .78, v: 0, g: 0, blast: 0, r: 0 },
-  karpuz: { ad: "Karpuz Fırlatan", not: "Büyük patlar, çekirdek saçar", dmg: 1.15, cd: .98, v: 690, g: 700, blast: 82, r: 13 }
+  karpuz: { ad: "Karpuz Fırlatan", not: "Büyük patlar, çekirdek saçar", dmg: 1.35, cd: .92, v: 690, g: 700, blast: 82, r: 13 }
 };
 const GEL = {
   dmg: { ad: "Acı biberli mermi", not: "Vuruş gücü %28 artar", max: 9, i: '<path d="M7 9c-3 6 2 13 11 11-4-2-5-5-5-9 0-3-4-5-6-2z"/><path d="M9 7c0-3 2-4 4-4"/>' },
   rate: { ad: "Kahveli nişancı", not: "%20 daha hızlı ateş", max: 7, i: '<path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a3 3 0 0 1 0 6h-2M8 3v3M12 3v3"/>' },
   arm: { ad: "Kalın zırh", not: "En yüksek can +25", max: 8, i: '<path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6z"/>' },
-  fix: { ad: "Koli bandı", not: "Canının yarısını onarır", max: 99, i: '<path d="M14 6a4 4 0 0 0-5 5L3 17l4 4 6-6a4 4 0 0 0 5-5l-3 3-3-3z"/>' },
+  fix: { ad: "Koli bandı", not: "Savaşırken canın yavaş yavaş dolar", max: 4, i: '<path d="M14 6a4 4 0 0 0-5 5L3 17l4 4 6-6a4 4 0 0 0 5-5l-3 3-3-3z"/>' },
   spd: { ad: "Yağlı palet", not: "%18 daha hızlı sürüş", max: 5, i: '<path d="M4 17h10M4 12h14M4 7h8M15 4l5 5-5 5"/>' },
   multi: { ad: "Bir namlu daha", not: "Her atışta fazladan 1 mermi", max: 3, i: '<path d="M3 8h13M3 16h13M16 5v6M16 13v6"/>' },
   blast: { ad: "Bol barut", not: "Patlama alanı %30 büyür", max: 5, i: '<path d="m12 2 2 6 6-3-3 6 5 2-6 2 2 6-6-4-5 4 1-6-6-2 6-2-3-6 6 3z"/>' },
@@ -208,16 +205,16 @@ let P, E, B, F, X, queue, len, boss, theme, hold = { l: 0, r: 0, f: 0 }, aim = n
 const u = (k) => run.up[k] || 0;
 const st = () => { const w = SILAH[run.w]; const a = 16 * (1 - Math.exp(-(run.as || 0) / 13)); return { w, bu: 1 + .075 * a, dmg: w.dmg * (1 + .28 * u("dmg")) * (1 + .065 * a), cd: w.cd / (1 + .2 * u("rate")), max: 100 + 25 * u("arm") + gov().can, spd: 165 * gov().hiz * (1 + .18 * u("spd")), n: 1 + u("multi"), blast: w.blast * (1 + .3 * u("blast")) * (1 + .03 * a), crit: .12 * u("crit") }; };
 // Dağ gibi inişli çıkışlı arazi: büyük tepeler + küçük tümsekler, her bölümde farklı
-let KP = null; // köprü: {m, a, b, ya, yb}
-const gy0 = (x) => { const k = clamp((x - 120) / 620, 0, 1), m = k * k * (3 - 2 * k) * yon[3]; return -m * (275 * Math.sin(x / 460 + yon[0]) - 275 * Math.sin(yon[0]) + 66 * Math.sin(x / 178 + yon[1])) - 7 * Math.sin(x / 74 + yon[2]); }, gy = (x) => { if (!KP || x < KP.a - 70 || x > KP.b + 70) return gy0(x); const t = clamp((x - KP.a) / (KP.b - KP.a), 0, 1), d = lerp(KP.ya, KP.yb, t) + 7 * Math.sin(Math.PI * t), w = x < KP.a ? (x - KP.a + 70) / 70 : x > KP.b ? (KP.b + 70 - x) / 70 : 1; return lerp(gy0(x), d, w * w * (3 - 2 * w)); }, slope = (x) => Math.atan2(gy(x + 24) - gy(x - 24), 48);
-const isBoss = (lv) => lv % 5 === 0, BOSSLAR = ["akrep", "dev", "dheli", "matkap"], bossTur = (n) => BOSSLAR[(Math.round(n / 5) - 1) % 4], HURDA = { ucan: "heli", dheli: "dheli", matkap: "matkapg0" }, hava = (e) => e.k === "ucan" || e.k === "dheli", gizli = (e) => e.k === "matkap" && e.dal > .55;
-const zor = (lv) => 1 + .15 * (lv - 1) + .006 * lv * lv;
+const VX = 700; let KP = null; // köprü: {m, a, b, ya, yb}
+const gy0 = (x) => { const k = clamp((x - 120) / 620, 0, 1), m = k * k * (3 - 2 * k) * yon[3]; return -m * (275 * Math.sin(x / 460 + yon[0]) - 275 * Math.sin(yon[0]) + 66 * Math.sin(x / 178 + yon[1])) - 7 * Math.sin(x / 74 + yon[2]); }, gy = (x) => { if (G.demo) { const k = clamp((x - VX - 98) / 200, 0, 1); return 4 * Math.sin(x / 70) - 170 * k * k * (3 - 2 * k); } if (!KP || x < KP.a - 70 || x > KP.b + 70) return gy0(x); const t = clamp((x - KP.a) / (KP.b - KP.a), 0, 1), d = lerp(KP.ya, KP.yb, t) + 7 * Math.sin(Math.PI * t), w = x < KP.a ? (x - KP.a + 70) / 70 : x > KP.b ? (KP.b + 70 - x) / 70 : 1; return lerp(gy0(x), d, w * w * (3 - 2 * w)); }, slope = (x) => Math.atan2(gy(x + 24) - gy(x - 24), 48);
+const isBoss = (lv) => lv % 5 === 0, BOSSLAR = ["akrep", "dev", "dheli", "matkap"], bossTur = (n) => BOSSLAR[(Math.round(n / 5) - 1) % 4], HURDA = { ucan: "heli", dheli: "dheli", matkap: "matkapg0" }, hava = (e) => e.k === "ucan" || e.k === "balon" || e.k === "dheli", gizli = (e) => e.k === "matkap" && e.dal > .55;
+const zor = (lv) => 1 + .17 * (lv - 1) + .009 * lv * lv;
 
 function plan(lv) {
   const q = []; let x = 640;
   if (isBoss(lv)) { q.push({ x, k: "mini" }, { x: x + 90, k: lv > 5 ? "sisko" : "mini" }); q.push({ x: x + 330, k: "mini", it: 1 }); if (lv > 5) q.push({ x: x + 420, k: "zip" }, { x: x + 520, k: "ucan" }); q.push({ x: x + 960, k: bossTur(lv) }); return q; }
   // Her düşman grubundan önce, yol arasında kepçeli bir tank üstümüze yürür ve bizi geri iter
-  let n = Math.min(22, 4 + Math.round(lv * 1.15)), ilk = true;
+  let n = Math.min(26, 4 + Math.round(lv * 1.25)), ilk = true;
   while (n > 0) {
     const g = Math.min(n, 1 + Math.floor(Math.random() * Math.min(3.8, 1.7 + lv / 3)));
     for (let i = 0; i < g; i++) { const r = Math.random(); q.push({ x: x + i * 75, k: lv >= 3 && r < .22 ? "zip" : lv >= 2 && r < .42 ? "ucan" : lv >= 2 && r < .66 ? "sisko" : "mini" }); }
@@ -227,8 +224,9 @@ function plan(lv) {
   return q;
 }
 function begin(lv) {
+  if (G.demo) { G.demo = false; resize(); } hold.f = 0;
   run.lv = G.lv = lv; theme = YER[Math.floor((lv - 1) / 5) % YER.length]; tema(theme); yon = [hash(lv * 3.1) * 1.6 - .5, hash(lv * 5.7) * 6, hash(lv * 9.3) * 6, Math.min(1, .74 + lv * .08) * Math.min(1.14, theme.dag)]; HUR = []; ASK = []; G.kurt = 0; KP = null; L = []; UC = [];
-  const s = st(); P = { yon: 1, sok: 0, x: 120, v: 0, hp: clamp(run.hp, s.max * .35, s.max), cd: 0, ang: -.15, rec: 0, hit: 0, sh: 0, burst: 0, bt: 0, wh: 0, pc: [0, .5] };
+  const s = st(); P = { yon: 1, sok: 0, x: 120, v: 0, hp: s.max, cd: 0, ang: -.15, rec: 0, hit: 0, sh: 0, burst: 0, bt: 0, wh: 0, pc: [0, .5] };
   E = []; B = []; F = []; X = []; boss = null; queue = plan(lv); len = queue[queue.length - 1].x + 430; G.bos = 0; engelKur(lv);
   G.cam = P.x - VW * .24; G.cy = gy(P.x); G.slow = 0; G.shake = 0; G.st = "play"; G.won = 0; G.dead = 0; aim = null;
   save(); hud(true); label("Bölüm " + lv, 1.3); if ((lv - 1) % 5 === 0) toast(theme.ad);
@@ -236,6 +234,7 @@ function begin(lv) {
 function save() { store.set("run", { lv: run.lv, w: run.w, up: run.up, hp: run.hp, as: run.as || 0, oz: run.oz || 0 }); kasa(); }
 
 const TIP = {
+  balon: { hp: 1, w: 34, h: 40, spd: 0, cd: 9, s: 1 },
   mini: { hp: 2, w: 88, h: 46, spd: 95, cd: 1.95, s: 1 },
   sisko: { hp: 3.2, w: 124, h: 60, spd: 62, cd: 2.35, s: 1.2 },
   zip: { hp: 2, w: 92, h: 54, spd: 105, cd: 1.85, s: 1 },
@@ -243,10 +242,10 @@ const TIP = {
   akrep: { hp: 30, w: 190, h: 92, spd: 60, cd: 1.95, s: 1, boss: "Akrep Tank" },
   dev: { hp: 34, w: 200, h: 120, spd: 50, cd: 2.05, s: 1, boss: "Koca Bıyık" },
   dheli: { hp: 31, w: 236, h: 92, spd: 95, cd: 1.6, s: 1, boss: "Şişko Pervane" },
-  matkap: { hp: 34, w: 206, h: 84, spd: 62, cd: 1.8, s: 1, boss: "Köstebek Matkap" }
+  matkap: { hp: 29, w: 206, h: 84, spd: 62, cd: 1.8, s: 1, boss: "Köstebek Matkap" }
 };
 function spawn(k, x, it) {
-  const t = TIP[k], hp = t.hp * zor(G.lv) * (t.boss ? 1 + (G.lv - 5) * .09 : it ? 1.8 : 1.15);
+  const t = TIP[k], hp = t.hp * zor(G.lv) * (t.boss ? 1 + (G.lv - 5) * .045 : it ? 1.8 : 1.15);
   const e = { k, t, it, x: Math.max(x, G.cam + VW + 70), as: Math.floor(Math.random() * 3), y: k === "ucan" ? -R(170, 235) : k === "dheli" ? -215 : 0, vy: 0, hp: t.boss ? hp * kz() : hp, max: t.boss ? hp * kz() : hp, cd: R(1.2, 2.2), hold: t.boss ? Math.min(410, VW * .77 - 112) : Math.min(1, (VW * .77 - 62) / 455) * R(290, 455), ph: R(0, 6), hit: 0, wh: 0, ang: 0, pat: 0, open: 0 };
   E.push(e); if (t.boss) { boss = e; label("BOSS!", 1.6); }
   return e;
@@ -293,7 +292,7 @@ function engelAdim(dt) {
   if (KP && P.x > KP.a && P.x < KP.b && Math.abs(P.v) > 25 && (G.gc = (G.gc || 0) - dt) <= 0) { G.gc = R(.45, .8); cal("gicir", .4, R(.8, 1.15)); }
 }
 /* ---------------- Özel güç: hava saldırısı ---------------- */
-function guclen(k) { if ((run.oz || 0) >= 1) return; run.oz = Math.min(1, (run.oz || 0) + k); if (run.oz >= 1 && !G.sim) { cal("hazirses", .6); if (!store.get("ozel", 0)) { store.set("ozel", 1); toast("Hava saldırısı hazır: uçak düğmesine bas!"); } } }
+function guclen(k) { if (G.demo || (run.oz || 0) >= 1) return; run.oz = Math.min(1, (run.oz || 0) + k); if (run.oz >= 1 && !G.sim) { cal("hazirses", .6); if (!store.get("ozel", 0)) { store.set("ozel", 1); toast("Hava saldırısı hazır: uçak düğmesine bas!"); } } }
 function ozel() { if (G.st !== "play" || G.dead || G.won || (run.oz || 0) < 1) return; run.oz = 0; hud(true); cal("jet", .95); for (let i = 0; i < 3; i++) UC.push({ x: G.cam - 260 - i * 190, y: G.cy - GY / S + 96 + (i % 2) * 44, b: 0, i }); }
 function ucakAdim(dt) {
   for (let i = UC.length - 1; i >= 0; i--) { const q = UC[i]; q.x += 760 * dt; q.b -= dt; if (q.x > P.x + 20 && q.x < G.cam + VW - 40 && q.b <= 0) { q.b = .15; B.push({ me: true, k: "bomba", x: q.x, y: q.y + 14, vx: 210, vy: 60, g: 1100, r: 9, bu: 1, dmg: zor(G.lv) * 2.1, blast: 78, t: 0, tr: 0 }); } if (q.x > G.cam + VW + 300) UC.splice(i, 1); }
@@ -353,6 +352,7 @@ function hurt(e, d, x, y) {
   if (e.hp <= 0) kill(e);
 }
 function kill(e) {
+  if (e.k === "balon") { E.splice(E.indexOf(e), 1); V.bt = .7; blast(e.x, cy(e), .55); for (let i = 0; i < 9; i++) add({ k: "c", x: e.x, y: cy(e), vx: R(-170, 170), vy: R(-190, 40), a: R(0, 6), t: 0, d: R(.6, 1.1), c: "#e33a24" }); return; }
   paraSac(e); guclen(e.t.boss ? 1 : .11);
   if (e.t.boss) { e.dead = 2.3; e.bt = 0; G.slow = 1; B = B.filter((b) => b.me); return; }
   // Tank havaya sıçrar, takla atar, düşünce hurdası yolda kalır
@@ -415,7 +415,7 @@ function boomAt(b, hitE) {
 }
 function lob(x0, y0, x1, T, d, r) { const g = 620, y1 = gy(x1); B.push({ me: false, k: "gul", x: x0, y: y0, vx: (x1 - x0) / T, vy: (y1 - y0 - .5 * g * T * T) / T, g, r, d, t: 0, T, x1, blast: r * 3.4 + 18, tr: 0 }); if (r > 6) { snd.dtop(); add({ k: "fl", x: x0, y: y0, r: r * 5, t: 0, d: .09 }); puff(x0, y0, 2, .45, "acik"); } }
 // Aynı bölümde üst üste kaybedene biraz merhamet
-const kz = () => 1 - .09 * Math.min(4, run.kz || 0), guc = () => (11 + G.lv * .75) * kz();
+const kz = () => 1 - .11 * Math.min(4, run.kz || 0), guc = () => (11.5 + G.lv * 1.15 + G.lv * G.lv * .022) * kz();
 
 /* Kepçeli tank: yaklaşır, dayanır, bizi geri iter; biraz sonra çekilip yeniden yüklenir */
 const temas = (e) => (e.t.w * .5 + 82) * Math.cos(slope((e.x + P.x) / 2)), yakin = () => E.find((e) => e.it && !e.fly && !e.dead && e.x - P.x < temas(e) + 34);
@@ -444,11 +444,12 @@ function matkapAdim(e, dt) {
   const toz = (n, k = 1) => { if (Math.random() < dt * n) puff(e.x + R(-60, 60), gy(e.x) - 4, 1, .8 * k, "toz"); };
   if (e.mod === 1) { e.dal = Math.min(1, e.dal + dt * 1.15); toz(40); G.shake = Math.max(G.shake, 3); if (e.dal >= 1) { e.mod = 2; e.mt = 0; } }
   else if (e.mod === 2) { const hx = Math.max(250, P.x + 20); e.x += clamp(hx - e.x, -420 * dt, 420 * dt); toz(34); G.shake = Math.max(G.shake, 2); if (Math.abs(hx - e.x) < 6 || e.mt > 2.6) { e.mod = 3; e.mt = 0; e.hx = e.x; cal("matkapses", .7, 1.15); } }
-  else if (e.mod === 3) { toz(60, 1.2); G.shake = Math.max(G.shake, 4); if (e.mt > .95) { e.mod = 4; e.mt = 0; blast(e.x, gy(e.x) - 10, 1.1); puff(e.x, gy(e.x), 10, 1.5, "toz"); if (Math.abs(P.x - e.x) < 96) { ouch(guc() * 1.7); P.v = -300; } } }
+  else if (e.mod === 3) { toz(60, 1.2); G.shake = Math.max(G.shake, 4); if (e.mt > .95) { e.mod = 4; e.mt = 0; blast(e.x, gy(e.x) - 10, 1.1); puff(e.x, gy(e.x), 10, 1.5, "toz"); if (Math.abs(P.x - e.x) < 96) { ouch(guc() * 1.35); P.v = -300; } } }
   else if (e.mod === 4) { e.dal = Math.max(0, e.dal - dt * 4.5); if (e.mt > 1.9) { e.mod = 0; e.cd = 1.3; } }
   e.y = e.dal * 118; return false;
 }
 function foe(e, dt) {
+  if (e.k === "balon") { balonAdim(e, dt); return; }
   const t = e.t; e.hit = Math.max(0, e.hit - dt); e.ph += dt;
   if (e.dead) {
     e.dead -= dt; e.bt -= dt; e.hit = .1; if (e.k === "dheli") { e.y = Math.min(0, e.y + (2.4 - e.dead) * 95 * dt); e.ang = Math.min(.28, (e.ang || 0) + dt * .12); } if (e.dal) e.dal = Math.max(0, e.dal - dt * 2);
@@ -474,7 +475,7 @@ function foe(e, dt) {
   e.open = Math.max(0, e.open - dt * 1.5);
   if (e.x > G.cam + VW - 10) return;
   e.cd -= dt; if (e.cd > 0) return;
-  e.cd = t.cd * R(.85, 1.2) / (1 + G.lv * .012); const px = P.x + P.v * Math.min(.55, .1 + G.lv * .035), d = guc() * (t.boss ? Math.min(1, .72 + G.lv * .02) : 1.45);
+  e.cd = t.cd * R(.85, 1.2) / (1 + Math.min(30, G.lv) * .022); const px = P.x + P.v * Math.min(.55, .1 + G.lv * .035), d = guc() * (t.boss ? Math.min(.92, .72 + G.lv * .02) : 1.6);
   const nx = e.x - (t.boss ? 0 : 58), ny = cy(e) - 34;
   if (e.k === "mini") { lob(nx, ny, px + R(-24, 24), 1.3, d, 8); if (G.lv > 7 && Math.random() < .4) lob(nx, ny, px + R(60, 110), 1.5, d, 8); }
   else if (e.k === "sisko") { lob(e.x - 92, cy(e) - 26, px + R(-15, 15), 1.5, d * 1.5, 12); if (G.lv > 4) lob(e.x - 92, cy(e) - 26, px + one([-1, 1]) * R(80, 120), 1.7, d * 1.2, 11); }
@@ -511,7 +512,7 @@ function step(dt) {
   for (let i = ASK.length - 1; i >= 0; i--) if (!asker(ASK[i], dt)) ASK.splice(i, 1);
   for (const h of HUR) { h.t += dt; if (h.t < 14 && Math.abs(h.x - G.cam - VW / 2) < VW && Math.random() < dt * (h.t < 5 ? 7 : 3)) { puff(h.x + R(-20, 20), gy(h.x) - 26, 1, .8, "kara"); if (h.t < 6) add({ k: "f", x: h.x + R(-24, 24), y: gy(h.x) - 22, vx: 0, vy: -46, r: R(10, 20), t: 0, d: .5, a: R(0, 6), va: 1, n: 2 }); } }
   if (G.st !== "play") return;
-  const s = st(); G.buyu = Math.max(0, (G.buyu || 0) - dt);
+  const s = st(); G.buyu = Math.max(0, (G.buyu || 0) - dt); if (u("fix") && !G.dead && P.hp < s.max) P.hp = Math.min(s.max, P.hp + .7 * u("fix") * dt);
   if (G.dead) { G.dead -= dt; if (G.dead <= 0) { G.st = "dead"; over(); } }
   /* oyuncu */
   const live = E.filter((e) => !e.fly && !e.dead), near = live.reduce((a, e) => e.k === "dheli" || e.dal > .1 ? a : Math.min(a, e.x - (e.it ? temas(e) : 178)), 1e9);
@@ -525,10 +526,11 @@ function step(dt) {
   const T = yakin() || target(P.x) || ENG.find((q) => q.x > P.x + 90 && q.x < P.x + 420), [pvx, my] = pivot(); let want2 = sl - .1; P.vk = 1;
   if (aim && !aim.off) { const ax = aim.x / S + G.cam, ay = (aim.y - GY) / S + G.cy; [want2, P.vk] = nisan(pvx, my, ax, ay, s.w); }
   else if (T) { const lead = run.w === "lazer" ? 0 : (T.x - P.x) / Math.max(300, s.w.v) ; [want2, P.vk] = nisan(pvx, my, T.x - (T.x - P.x > T.hold + 40 ? T.t.spd * lead : 0), cy(T), s.w); }
+  if (G.demo) { want2 = DEMO[run.w][0]; P.vk = DEMO[run.w][1]; }
   P.ang = lerp(P.ang, clamp(want2, sl - 1.35, sl + .8), Math.min(1, dt * 16));
-  if (hold.f && !G.dead && P.cd <= 0) { P.cd = s.cd; shoot(); if (run.w === "tara") { P.burst = 2; P.bt = .07; } }
+  if (hold.f && !G.dead && P.cd <= 0) { P.cd = G.demo ? 1.15 : s.cd; shoot(); if (run.w === "tara") { P.burst = 2; P.bt = .07; } }
   if (P.burst && (P.bt -= dt) <= 0) { P.burst--; P.bt = .07; shoot(); }
-  for (let i = 0; i < u("pup"); i++) { P.pc[i] -= dt; const x = P.x - 98 - i * 58, q = target(x); if (q && q.x < G.cam + VW && P.pc[i] <= 0 && !G.dead) { P.pc[i] = 1.25; const y = gy(x) - 22, a = angleTo(x, y, q.x, cy(q), 700, 300); B.push({ me: true, k: "tara", x: x + 14, y, vx: Math.cos(a) * 700, vy: Math.sin(a) * 700, g: 300, r: 4, bu: s.bu * .8, dmg: s.dmg * .4 + .1, blast: 0, t: 0, tr: 0 }); } }
+  for (let i = 0; i < u("pup") && !G.demo; i++) { P.pc[i] -= dt; const x = P.x - 98 - i * 58, q = target(x); if (q && q.x < G.cam + VW && P.pc[i] <= 0 && !G.dead) { P.pc[i] = 1.25; const y = gy(x) - 22, a = angleTo(x, y, q.x, cy(q), 700, 300); B.push({ me: true, k: "tara", x: x + 14, y, vx: Math.cos(a) * 700, vy: Math.sin(a) * 700, g: 300, r: 4, bu: s.bu * .8, dmg: s.dmg * .4 + .1, blast: 0, t: 0, tr: 0 }); } }
   /* düşmanlar */
   while (queue.length && queue[0].x < P.x + VW * .82) { const q = queue.shift(); spawn(q.k, q.x, q.it); }
   for (const e of [...E]) foe(e, dt);
@@ -559,7 +561,7 @@ function step(dt) {
   for (let i = X.length - 1; i >= 0; i--) { const h = X[i]; h.t += dt; h.vy += 700 * dt; h.y = Math.min(0, h.y + h.vy * dt); if (h.y >= 0) h.vy = 0; if (Math.abs(h.x - P.x) < 62) { P.hp = Math.min(s.max, P.hp + 18); word(P.x, gy(P.x) - 110, "+18 can", "#b6ff9a", .8); snd.al(); X.splice(i, 1); } }
   /* bitiş */
   if (!G.won && !G.dead && !queue.length && !E.length && P.x > len - 60) { G.won = 1.5; conf(P.x + 60, gy(P.x) - 120); snd.zafer(); label(one(["Temiz iş!", "Yol açıldı!", "Müthişsin!", "Paletine sağlık!"]), 1.1); }
-  if (G.won) { G.won -= dt; if (G.won <= 0) { G.st = "choose"; run.hp = Math.min(s.max, P.hp + s.max * .12); choose(); } }
+  if (G.won) { G.won -= dt; if (G.won <= 0) { G.st = "choose"; run.hp = s.max; choose(); } }
   G.bak = lerp(G.bak || .24, P.yon < 0 && !live.some((e) => e.x < P.x + VW) ? .62 : .24, Math.min(1, dt * 2)); G.cam = lerp(G.cam, P.x - VW * G.bak, Math.min(1, dt * 6));
   // Dik arazide kamera hem bizi hem en yakın düşmanı kadrajda tutar
   { const yd = target(P.x), g = gy(P.x); let y = g * .55 + gy(P.x + 230) * .45; if (yd) { const q = gy(yd.x) + Math.min(0, yd.y), ust = GY / S - 130, pay = H <= 480 ? 118 : 30, alt = (H - GY) / S - pay; y = Math.max(y, Math.max(q, g) - alt); y = Math.min(y, Math.min(q, g) + ust); } y = clamp(y, g - (H - GY) / S + (H <= 480 ? 118 : 40), g + GY / S - 150); G.cy = lerp(G.cy, y, Math.min(1, dt * 4)); }
@@ -569,6 +571,7 @@ function conf(x, y) { for (let i = 0; i < 46; i++) add({ k: "c", x, y, vx: R(-28
 /* ---------------- Çizim ---------------- */
 const cv = $("cv"); let c = cv.getContext("2d"); const CTX = { get c() { return c; }, set(x) { c = x; } }; let W, H, D, S, VW, GY;
 function resize() {
+  if (G.demo) { W = innerWidth; H = innerHeight; D = Math.min(2, devicePixelRatio || 1); cv.width = W * D; cv.height = H * D; const r = $("sahne").getBoundingClientRect(), ge = W > 720 ? 380 : 285; S = clamp(Math.min(W / ge, r.height / 128), 1, 3); VW = W / S; GY = Math.min(H - 30, r.bottom - Math.max(26 * S, (r.height - 250 * S) * .4)); return; }
   W = innerWidth; H = innerHeight; D = Math.min(2, devicePixelRatio || 1); cv.width = W * D; cv.height = H * D;
   const port = H > W; S = Math.min(1.7, W / (port ? 600 : 690), H / (port ? 620 : 520)); VW = W / S; GY = port ? H * .6 : H * .7;
 }
@@ -592,6 +595,7 @@ function hero(x, y, a, ang, w, rec, ph, hit, t, sok, bu = 1, dg = garaj.sg, dr =
   spr(K0, V.kule[0], V.kule[1], V.kule[2]); if (hit > 0) { c.globalAlpha = .24; spr(K0, V.kule[0], V.kule[1], V.kule[2], 0, false, "#ff5a3c", .8); spr(G0 + "0", 0, 0, 1, 0, false, "#ff5a3c", .8); c.globalAlpha = 1; } c.restore();
 }
 function enemy(e) {
+  if (e.k === "balon") { balonCiz(e); return; }
   const t = e.t, isabet = e.hit > 0;
   if (e.k === "matkap" && e.dal > .02) { c.save(); c.beginPath(); c.moveTo(e.x - 260, G.cy - 1500); for (let x = e.x - 260; x <= e.x + 260; x += 20) c.lineTo(x, gy(x) + 6); c.lineTo(e.x + 260, G.cy - 1500); c.clip(); }
   if (!e.fly && !hava(e) && !(e.dal > .1)) golge(e.x, t.w * 1.15, e.y < -5 ? .2 : .42); if (hava(e)) golge(e.x, e.k === "ucan" ? 90 : 190, .16);
@@ -641,7 +645,7 @@ let PB = null;
 function bitkiler(T) { // her bölümde yeri sabit ağaç, çalı ve kayalar; hepsi tankın arkasında
   const L = []; let r = G.lv * 17.3; const h = () => hash(r += 1.37), top = T.pr.reduce((a, p) => a + p[1], 0);
   for (let x = -500; x < len + 1400; x += 22 + h() * 44) { let q = h() * top, p = T.pr[0]; for (const k of T.pr) { if ((q -= k[1]) <= 0) { p = k; break; } } const ot = p[0].startsWith("cali"); L.push([p[0], x, (ot ? .62 : .8) * p[2] * (.75 + h() * .6), h() < .5, ot ? h() * 15 - 16 : -14 - h() * 16]); }
-  for (let i = 0; i < 1 + len / 1700; i++) L.push(["tab" + (1 + (i + G.lv) % 3), 330 + i * 1700 + h() * 300, .95, false, -10]); return L.filter((q) => !dereMi(q[1], 168)).sort((a, b) => a[4] - b[4]);
+  if (!G.demo) for (let i = 0; i < 1 + len / 1700; i++) L.push(["tab" + (1 + (i + G.lv) % 3), 330 + i * 1700 + h() * 300, .95, false, -10]); return L.filter((q) => !dereMi(q[1], 168)).sort((a, b) => a[4] - b[4]);
 }
 // Yolun altındaki yamaç: tepesi yola taşmayan ağaç ve çalılar, tankı hiç kapatmaz
 const dereMi = (x, y) => KP && Math.abs(x - KP.m) < y;
@@ -659,11 +663,11 @@ function draw() {
   const k = calm.matches ? 0 : G.shake, sx = R(-k, k) * .5, sy = R(-k, k) * .5;
   if (gk) { const z = Math.max(W * 1.15 / gk.width, GY * 1.25 / gk.height); c.drawImage(gk, -((G.cam * .02 * S) % (gk.width * z - W || 1)), GY * 1.02 - gk.height * z + Math.max(0, -G.cy * .04), gk.width * z, gk.height * z);  const ya = GY * 1.02 + Math.max(0, -G.cy * .04), yb = ya - 28 * z; if (yb < H) { c.save(); c.beginPath(); c.rect(0, yb, W, H - yb); c.clip(); c.translate(0, 2 * yb); c.scale(1, -1); c.drawImage(gk, -((G.cam * .02 * S) % (gk.width * z - W || 1)), ya - gk.height * z, gk.width * z, gk.height * z); c.restore(); } }
   c.translate(sx, GY + sy); c.scale(S, S); c.translate(-G.cam, -G.cy); const alt = ALT[T.f];
-  let al = 0; if (G.st === "menu") al = 20; else for (let x = G.cam - 20; x < G.cam + VW + 60; x += 40) al = Math.max(al, gy(x) - G.cy); if (KP && G.st !== "menu" && KP.m > G.cam - 240 && KP.m < G.cam + VW + 240) al = Math.max(al, gy(KP.m) - G.cy + 150); serit(hazir(T.f + "_uzak"), .1, Math.max(6, al * .8 - 70) - G.cy * .03, alt[0], 1.15); serit(hazir(T.f + "_orta"), .3, al + 8, alt[1], .95);
-  if (P && G.st !== "menu") { if (!PB || PB.lv !== G.lv || PB.len !== len) { PB = bitkiler(T); PB.on = onBitki(T); PB.lv = G.lv; PB.len = len; } for (const b of PB) if (b[1] > G.cam - 160 && b[1] < G.cam + VW + 160) spr(b[0], b[1], gy(b[1]) + b[4] * .8 - 6, b[2], slope(b[1]) * (b[0].startsWith("ka") || b[0].startsWith("cali") ? .8 : .1), b[3]); }
-  const z = hazir(T.f + "_zemin"), dr = hazir(T.f + "_dere"), kop = G.st !== "menu" && KP && dr && KP.m > G.cam - 300 && KP.m < G.cam + VW + 300 ? KP : null, st2 = 9; if (z) { const zk = 1.2, zw = z.width / zk, x0 = Math.floor((G.cam - 20) / st2) * st2, zh = z.height / zk; c.fillStyle = T.dip; c.beginPath(); c.moveTo(x0, G.cy + 2000); for (let x = x0; x < G.cam + VW + 30; x += st2) c.lineTo(x, gy(x) + (kop && Math.abs(x - kop.m) < 128 ? 430 : 30)); c.lineTo(G.cam + VW + 40, G.cy + 2000); c.fill(); for (let x = x0; x < G.cam + VW + 20; x += st2) { if (kop && Math.abs(x + 4 - kop.m) < 122) continue; const u = ((x % zw) + zw) % zw; const g0 = gy(x), eg = (gy(x + st2) - g0) / st2; c.save(); c.transform(1, eg, 0, 1, x, g0 - 36); c.drawImage(z, u * zk, 0, Math.min(st2 * zk + 1, z.width - u * zk), z.height, 0, 0, st2 + .8, zh); c.restore(); } if (kop) kopruCiz(kop, dr); const g = c.createLinearGradient(0, G.cy + 60, 0, G.cy + 560); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.35)"); c.fillStyle = g; c.fillRect(G.cam - 20, G.cy - 200, VW + 40, 2400); }
+  let al = 0; if (G.demo) al = 12; else for (let x = G.cam - 20; x < G.cam + VW + 60; x += 40) al = Math.max(al, gy(x) - G.cy); if (KP && KP.m > G.cam - 240 && KP.m < G.cam + VW + 240) al = Math.max(al, gy(KP.m) - G.cy + 150); serit(hazir(T.f + "_uzak"), .1, Math.max(6, al * .8 - 70) - G.cy * .03, alt[0], 1.15); serit(hazir(T.f + "_orta"), .3, al + 8, alt[1], .95);
+  if (P) { if (!PB || PB.lv !== G.lv || PB.len !== len || PB.dm !== !!G.demo) { PB = bitkiler(T); PB.on = onBitki(T); PB.lv = G.lv; PB.len = len; PB.dm = !!G.demo; } for (const b of PB) if (b[1] > G.cam - 160 && b[1] < G.cam + VW + 160) spr(b[0], b[1], gy(b[1]) + b[4] * .8 - 6, b[2], slope(b[1]) * (b[0].startsWith("ka") || b[0].startsWith("cali") ? .8 : .1), b[3]); }
+  const z = hazir(T.f + "_zemin"), dr = hazir(T.f + "_dere"), kop = KP && dr && KP.m > G.cam - 300 && KP.m < G.cam + VW + 300 ? KP : null, st2 = 9; if (z) { const zk = 1.2, zw = z.width / zk, x0 = Math.floor((G.cam - 20) / st2) * st2, zh = z.height / zk; c.fillStyle = T.dip; c.beginPath(); c.moveTo(x0, G.cy + 2000); for (let x = x0; x < G.cam + VW + 30; x += st2) c.lineTo(x, gy(x) + (kop && Math.abs(x - kop.m) < 128 ? 430 : 30)); c.lineTo(G.cam + VW + 40, G.cy + 2000); c.fill(); for (let x = x0; x < G.cam + VW + 20; x += st2) { if (kop && Math.abs(x + 4 - kop.m) < 122) continue; const u = ((x % zw) + zw) % zw; const g0 = gy(x), eg = (gy(x + st2) - g0) / st2; c.save(); c.transform(1, eg, 0, 1, x, g0 - 36); c.drawImage(z, u * zk, 0, Math.min(st2 * zk + 1, z.width - u * zk), z.height, 0, 0, st2 + .8, zh); c.restore(); } if (kop) kopruCiz(kop, dr); const g = c.createLinearGradient(0, G.cy + 60, 0, G.cy + 560); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.35)"); c.fillStyle = g; c.fillRect(G.cam - 20, G.cy - 200, VW + 40, 2400); }
   else { c.fillStyle = T.dip; c.fillRect(G.cam - 20, G.cy, VW + 40, 2000); }
-  if (!P || G.st === "menu") { gece(T); return; }
+  if (!P) { gece(T); return; }
   for (const b of PB.on) if (b[1] > G.cam - 90 && b[1] < G.cam + VW + 90) { const y = gy(b[1]) + b[4]; if (y - G.cy < (H - GY) / S + 130) spr(b[0], b[1], y, b[2], 0, b[3]); }
   { const fx = len + 34, y = gy(fx) - 8; c.fillStyle = "#3a3630"; c.fillRect(fx, y - 128, 5, 128); for (let a = 0; a < 5; a++) for (let b = 0; b < 3; b++) { c.fillStyle = (a + b) % 2 ? "#1d1d1f" : "#e9e6dc"; c.fillRect(fx + 5 + a * 13, y - 126 + b * 13 + Math.sin(G.t * 5 - a * .8) * 3, 13.4, 13.4); } }
   for (const h of HUR) hurda(h);
@@ -674,7 +678,7 @@ function draw() {
   for (const e of E) enemy(e);
   for (const a of ASK) if (!a.kur) askerCiz(a);
   if (!G.dead && G.st !== "dead") {
-    for (let i = u("pup") - 1; i >= 0; i--) { const x = P.x - 98 - i * 58; golge(x, 52); c.save(); c.translate(x, gy(x)); c.rotate(slope(x)); c.scale(.46, .46); spr("mini" + kare(-P.wh * 2), 0, 0); c.save(); c.translate(20, -40); c.rotate(-.12); spr("gun_mini", 0, 0); c.restore(); spr("minikule", 0, -29); c.restore(); }
+    for (let i = G.demo ? -1 : u("pup") - 1; i >= 0; i--) { const x = P.x - 98 - i * 58; golge(x, 52); c.save(); c.translate(x, gy(x)); c.rotate(slope(x)); c.scale(.46, .46); spr("mini" + kare(-P.wh * 2), 0, 0); c.save(); c.translate(20, -40); c.rotate(-.12); spr("gun_mini", 0, 0); c.restore(); spr("minikule", 0, -29); c.restore(); }
     golge(P.x, 138); const s = st(); hero(P.x, gy(P.x), slope(P.x), P.ang, run.w, P.rec, P.wh, P.hit, G.t, P.sok > 0, s.bu);
     if (u("sh") && P.sh <= 0) { const g = c.createRadialGradient(P.x, gy(P.x) - 38, 40, P.x, gy(P.x) - 38, 86); g.addColorStop(0, "rgba(120,220,255,0)"); g.addColorStop(.85, "rgba(120,220,255,.22)"); g.addColorStop(1, "rgba(220,250,255,.55)"); circ(P.x, gy(P.x) - 38, 86); fill(g); }
   }
@@ -719,16 +723,29 @@ function hud(force) {
   $("hpb").style.transform = "scaleX(" + hp / m + ")"; $("hpt").textContent = hp + " / " + m; $("lvl").textContent = "Bölüm " + G.lv; $("kurt").textContent = run.as || 0; $("para").textContent = para; const oz = run.oz || 0; $("ozel").style.setProperty("--d", Math.round(oz * 100) + "%"); $("ozel").classList.toggle("dolu", oz >= 1); $("prb").style.transform = "scaleX(" + pr / 100 + ")"; $("boss").hidden = bp < 0; if (bp >= 0) { $("bossn").textContent = boss.t.boss; $("bossb").style.transform = "scaleX(" + bp / 100 + ")"; }
 }
 const show = (id) => { document.querySelectorAll(".ov").forEach((o) => o.classList.toggle("show", o.id === id)); document.body.classList.toggle("playing", !id); };
+const V = { kay: 0, cik: 0, tut: false }, SIRA = Object.keys(SILAH), DEMO = { top: [-.2, .6], fuze: [-.12, 1], tara: [-.16, .8], lazer: [-.2, 1], karpuz: [-1.02, .47] };
 function menu() {
-  G.st = "menu"; theme = YER[Math.floor((run.lv - 1) / 5) % YER.length]; $("bas").textContent = run.lv > 1 ? "Devam et (Bölüm " + run.lv + ")" : "Başla"; $("sifir").hidden = run.lv < 2; $("menupara").textContent = para;
-  const k = $("silah"); k.innerHTML = "";
-  for (const id in SILAH) { const b = document.createElement("button"); b.className = "w"; b.dataset.id = id; b.setAttribute("aria-pressed", id === run.w); b.innerHTML = '<canvas width="224" height="150"></canvas><b>' + SILAH[id].ad + "</b><span>" + SILAH[id].not + "</span>"; b.onclick = () => { run.w = id; save(); k.querySelectorAll(".w").forEach((q) => q.setAttribute("aria-pressed", q === b)); snd.atis[id](); }; k.appendChild(b); }
-  show("menu"); thumbs();
+  G.st = "menu"; G.demo = true; theme = YER[Math.floor((run.lv - 1) / 5) % YER.length]; tema(theme); $("bas").textContent = run.lv > 1 ? "Devam et (Bölüm " + run.lv + ")" : "Başla"; $("sifir").hidden = run.lv < 2; $("menupara").textContent = para;
+  const k = $("silah"); k.innerHTML = ""; for (const id of SIRA) { const b = document.createElement("button"); b.className = "w"; b.dataset.id = id; b.setAttribute("aria-label", SILAH[id].ad); b.onclick = () => { const d = SIRA.indexOf(id) - SIRA.indexOf(run.w); if (d) tankDegis(Math.sign(d), id); }; k.appendChild(b); } noktalar();
+  G.lv = run.lv; KP = null; yon = [0, 0, 0, 1]; E = []; B = []; F = []; X = []; L = []; UC = []; HUR = []; ASK = []; ENG = []; queue = []; boss = null; len = 1500; G.won = G.dead = G.slow = G.shake = 0; aim = null; Object.assign(V, { kay: 0, cik: 0, tut: false, bt: 0 });
+  P = { yon: 1, sok: 0, x: VX, v: 0, hp: 100, cd: .5, ang: -.15, rec: 0, hit: 0, sh: 9, burst: 0, bt: 0, wh: 0, pc: [0, .5] }; show("menu"); resize();
 }
-function thumbs() { document.querySelectorAll("#silah canvas").forEach((q) => { draw2(q.getContext("2d"), q.parentNode.dataset.id); }); }
-function draw2(x, id) { swap(x, () => { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 224, 150); c.translate(96, 146); c.scale(1.28, 1.28); hero(0, 0, 0, -.18, id, 0, 0, 0, 1.1); }); }
+function noktalar() { document.querySelectorAll("#silah .w").forEach((q) => q.setAttribute("aria-pressed", q.dataset.id === run.w)); }
+function tankDegis(y, id) { if (V.cik || G.st !== "menu") return; V.cik = y; V.id = id || SIRA[(SIRA.indexOf(run.w) + y + SIRA.length) % SIRA.length]; }
+function demoAdim(d) {
+  const oncex = P.x, acik = $("menu").classList.contains("show");
+  if (V.cik) { V.kay -= V.cik * VW * 2.6 * d; if (V.kay * -V.cik > VW * .82) { run.w = V.id; save(); noktalar(); V.kay = V.cik * VW * .82; V.cik = 0; B = []; E = []; P.cd = .25; P.ang = DEMO[run.w][0]; P.rec = 0; } } else if (!V.tut) V.kay *= Math.exp(-7 * d);
+  P.x = VX + V.kay; P.wh += P.x - oncex; P.v = 0; hold.l = hold.r = 0; hold.f = acik && Math.abs(V.kay) < 12 && !V.cik ? 1 : 0; G.bos = 0;
+  if (run.w === "fuze" && !E.length && (V.bt -= d) <= 0) { const t = TIP.balon; E.push({ k: "balon", t, x: VX + Math.min(168, VW * .7 - 40), y: -40, hp: .01, max: 1, cd: 9, hold: 1e9, ph: 0, wh: 0, as: 0, hit: 0, vy: 0, open: 0, pat: 0 }); }
+  G.st = "play"; step(d); G.st = "menu"; G.won = 0; G.cam = VX - VW * (VW > 330 ? .33 : .27); G.cy = gy(VX); G.shake = Math.min(3, G.shake);
+}
+function balonAdim(e, dt) { e.ph += dt; const ust = Math.min(215, (GY - $("sahne").getBoundingClientRect().top) / S - 26); e.y += (-ust * (.72 + .2 * Math.sin(e.ph * 1.5)) - e.y) * Math.min(1, dt * 2.2); }
+function balonCiz(e) {
+  const x = e.x + Math.sin(e.ph * 1.1) * 4, y = gy(e.x) + e.y - 20; c.beginPath(); c.moveTo(x, y + 24); c.quadraticCurveTo(x + Math.sin(e.ph * 3) * 7, y + 40, x, y + 58); line("rgba(40,30,25,.7)", 1.2);
+  c.beginPath(); c.ellipse(x, y, 19, 23, 0, 0, TAU); const g = c.createRadialGradient(x - 7, y - 9, 2, x, y, 25); g.addColorStop(0, "#ffb8a4"); g.addColorStop(.3, "#e33a24"); g.addColorStop(1, "#7c120a"); fill(g); c.beginPath(); c.moveTo(x - 4, y + 27); c.lineTo(x, y + 21); c.lineTo(x + 4, y + 27); c.closePath(); fill("#8c170d");
+}
 function choose() {
-  G.prim = 20 + run.lv * 2 + (isBoss(run.lv) ? 60 : 0); para += G.prim; save(); const s = st(), pool = Object.keys(GEL).filter((k) => u(k) < GEL[k].max && !(k === "fix" && run.hp > s.max * .8) && !(k === "blast" && run.w === "tara")), w = { dmg: 1.6, rate: 1.3, multi: 1.1, pup: .9 }, out = [];
+  G.prim = 20 + run.lv * 2 + (isBoss(run.lv) ? 60 : 0); para += G.prim; save(); const s = st(), pool = Object.keys(GEL).filter((k) => u(k) < GEL[k].max && !(k === "blast" && run.w === "tara")), w = { dmg: 1.6, rate: 1.3, multi: 1.1, pup: .9 }, out = [];
   while (out.length < 3) { const L = pool.filter((k) => !out.includes(k)); let r = Math.random() * L.reduce((a, k) => a + (w[k] || 1), 0); out.push(L.find((k) => (r -= w[k] || 1) <= 0) || L[0]); }
   G.opts = out; if (G.sim) return;
   haritaYukle(run.lv); if (window.olc) olc("bolum_bitti", { oyun: "paletli-patirti", bolum: run.lv });
@@ -738,7 +755,7 @@ function choose() {
 }
 function take(id) {
   run.kz = 0;
-  if (G.st !== "choose") return; G.st = "wait"; const m = st().max; run.up[id] = u(id) + 1; if (id === "arm") run.hp += 25; if (id === "fix") { run.up.fix = 0; run.hp = Math.min(m, run.hp + m * .5); } snd.al(); run.lv++; store.set("best", Math.max(store.get("best", 1), run.lv));
+  if (G.st !== "choose") return; G.st = "wait"; const m = st().max; run.up[id] = u(id) + 1; if (id === "arm") run.hp += 25; snd.al(); run.lv++; store.set("best", Math.max(store.get("best", 1), run.lv));
   const go = () => { show(""); begin(run.lv); }; save(); if (G.sim) { begin(run.lv); return; } gecis(() => haritaAc(run.lv - 1, go));
 }
 function garajCiz() {
@@ -817,11 +834,19 @@ cv.addEventListener("pointerdown", (e) => { if (G.st === "map") { haritaGec(); r
 cv.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || e.pointerId === pid) aim = { x: e.clientX, y: e.clientY }; });
 ["pointerup", "pointercancel"].forEach((n) => cv.addEventListener(n, (e) => { if (e.pointerId !== pid) return; pid = null; hold.f = 0; if (e.pointerType !== "mouse") aim = null; }));
 addEventListener("keydown", (e) => { if ("eEqQ".includes(e.key) || e.key === "Shift") ozel(); });
+{ // menüde yana kaydırma: tank parmağı izler, bırakınca sıradaki gelir
+  const m = $("menu"); let p0 = null, x0 = 0;
+  m.addEventListener("pointerdown", (e) => { if (e.target.closest("button,a,summary")) return; audio(); p0 = e.pointerId; x0 = e.clientX; });
+  m.addEventListener("pointermove", (e) => { if (e.pointerId !== p0 || V.cik) return; const dx = e.clientX - x0; if (Math.abs(dx) > 8) { V.tut = true; V.kay = dx / S; } });
+  for (const n of ["pointerup", "pointercancel", "pointerleave"]) m.addEventListener(n, (e) => { if (e.pointerId !== p0) return; p0 = null; V.tut = false; const dx = e.clientX - x0; if (n !== "pointercancel" && Math.abs(dx) > Math.min(70, W * .14)) tankDegis(dx < 0 ? 1 : -1); });
+  $("sol2").onclick = () => { audio(); tankDegis(-1); }; $("sag2").onclick = () => { audio(); tankDegis(1); };
+  addEventListener("keydown", (e) => { if (G.st !== "menu" || !m.classList.contains("show")) return; if (e.key === "ArrowLeft") tankDegis(-1); if (e.key === "ArrowRight") tankDegis(1); });
+}
 const KEY = { ArrowLeft: "l", a: "l", A: "l", ArrowRight: "r", d: "r", D: "r", " ": "f" };
 addEventListener("keydown", (e) => { if (G.st === "map" && (e.key === " " || e.key === "Enter" || e.key === "Escape")) { e.preventDefault(); haritaGec(); return; } if (e.key === "Escape" || e.key === "p") { pause(G.st === "play"); return; } if (G.st === "choose" && "123".includes(e.key)) { const b = $("kart").children[+e.key - 1]; if (b) b.click(); return; } if (G.st === "play" && KEY[e.key]) { e.preventDefault(); hold[KEY[e.key]] = 1; } });
 addEventListener("keyup", (e) => { if (KEY[e.key]) hold[KEY[e.key]] = 0; }); document.addEventListener("visibilitychange", () => { if (document.hidden) pause(true); }); addEventListener("resize", () => { resize(); });
-$("bas").onclick = () => { audio(); show(""); begin(run.lv); }; $("sifir").onclick = () => { run = { lv: 1, w: run.w, up: {}, hp: 100, as: 0, oz: 0 }; save(); show(""); begin(1); };
-$("tekrar").onclick = () => { run.hp = Math.max(run.hp, st().max * .75); show(""); begin(run.lv); }; $("dirilt").onclick = () => { const f = dirilt; dirilt = null; if (f) f(); };
+$("bas").onclick = () => { audio(); if (V.cik) { run.w = V.id; V.cik = 0; } show(""); begin(run.lv); }; $("sifir").onclick = () => { run = { lv: 1, w: run.w, up: {}, hp: 100, as: 0, oz: 0 }; save(); show(""); begin(1); };
+$("tekrar").onclick = () => { show(""); begin(run.lv); }; $("dirilt").onclick = () => { const f = dirilt; dirilt = null; if (f) f(); };
 $("durb").onclick = () => pause(true); $("dvm").onclick = () => pause(false); $("garajb").onclick = () => { audio(); garajAc(); }; $("garajk").onclick = () => { arm(); menu(); }; $("al").onclick = garajAl; $("ana").onclick = menu; $("ana2").onclick = menu;
 const pm = () => { $("ses").innerHTML = '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/>' + (muted ? '<path d="m16 9 5 6m0-6-5 6"/>' : '<path d="M15.500 8.500a5 5 0 0 1 0 7M18.500 6a9 9 0 0 1 0 12"/>') + "</svg>"; }; $("ses").onclick = () => { muted = !muted; store.set("muted", muted); pm(); }; pm();
 
@@ -831,7 +856,7 @@ function frame(t) {
   requestAnimationFrame(frame); let d = Math.min(.05, (t - last) / 1000 || 0); last = t; if (G.sim) return;
   if (G.st === "pause") { motorSes(); return; } if (G.slow > 0) { G.slow -= d; d *= .32; }
   if (G.st === "map") { haritaAdim(d); motorSes(); return; }
-  if (G.st === "menu") { G.cam += d * 40; G.cy = lerp(G.cy, gy(G.cam + VW * .5), .05); G.t += d; draw(); motorSes(); return; }
+  if (G.st === "menu") { acc += d; while (acc >= DT) { demoAdim(DT); acc -= DT; } draw(); motorSes(); return; }
   acc += d; while (acc >= DT) { step(DT); acc -= DT; } hud(); draw(); motorSes(); $("sag").classList.toggle("parla", G.bos > 1);
 }
 function swap(ctx, f) { const o = CTX.c; CTX.set(ctx); try { f(); } finally { CTX.set(o); } }
