@@ -224,6 +224,7 @@ function plan(lv) {
   return q;
 }
 function begin(lv) {
+  if (run.sf || G.st === "dead") { run.as = 0; run.sf = 0; } // tank patladıysa mermi ilk boyuna döner
   if (G.demo) { G.demo = false; resize(); } hold.f = 0;
   run.lv = G.lv = lv; theme = YER[Math.floor((lv - 1) / 5) % YER.length]; tema(theme); yon = [hash(lv * 3.1) * 1.6 - .5, hash(lv * 5.7) * 6, hash(lv * 9.3) * 6, Math.min(1, .74 + lv * .08) * Math.min(1.14, theme.dag)]; HUR = []; ASK = []; G.kurt = 0; KP = null; L = []; UC = [];
   const s = st(); P = { yon: 1, sok: 0, x: 120, v: 0, hp: s.max, cd: 0, ang: -.15, rec: 0, hit: 0, sh: 0, burst: 0, bt: 0, wh: 0, pc: [0, .5] };
@@ -415,7 +416,7 @@ function boomAt(b, hitE) {
 }
 function lob(x0, y0, x1, T, d, r) { const g = 620, y1 = gy(x1); B.push({ me: false, k: "gul", x: x0, y: y0, vx: (x1 - x0) / T, vy: (y1 - y0 - .5 * g * T * T) / T, g, r, d, t: 0, T, x1, blast: r * 3.4 + 18, tr: 0 }); if (r > 6) { snd.dtop(); add({ k: "fl", x: x0, y: y0, r: r * 5, t: 0, d: .09 }); puff(x0, y0, 2, .45, "acik"); } }
 // Aynı bölümde üst üste kaybedene biraz merhamet
-const kz = () => 1 - .11 * Math.min(4, run.kz || 0), guc = () => (11.5 + G.lv * 1.15 + G.lv * G.lv * .022) * kz();
+const kz = () => 1 - .14 * Math.min(4, run.kz || 0), guc = () => (11.5 + G.lv * 1.15 + G.lv * G.lv * .022) * kz();
 
 /* Kepçeli tank: yaklaşır, dayanır, bizi geri iter; biraz sonra çekilip yeniden yüklenir */
 const temas = (e) => (e.t.w * .5 + 82) * Math.cos(slope((e.x + P.x) / 2)), yakin = () => E.find((e) => e.it && !e.fly && !e.dead && e.x - P.x < temas(e) + 34);
@@ -770,7 +771,7 @@ function garajCiz() {
 function garajResim() { const on = G.gs, x = $("vitrin").getContext("2d"); if (!on) return; swap(x, () => { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 640, 300); c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(300, 268, 230, 18, 0, 0, TAU); c.fill(); c.translate(296, 266); c.scale(2.9, 2.9); hero(0, 0, 0, -.12, run.w, 0, 0, 0, 1.1, false, 1, on.g, on.r); }); }
 function garajAc() { G.gs = null; paraReklam(); show("garaj"); garajCiz(); }
 function garajAl() { const on = G.gs, g = garaj, eksik = (g.g.includes(on.g) ? 0 : GOVDE[on.g].fiyat) + (g.r.includes(on.r) ? 0 : BOYA[on.r][1]); if (eksik > para) return; para -= eksik; if (!g.g.includes(on.g)) g.g.push(on.g); if (!g.r.includes(on.r)) g.r.push(on.r); g.sg = on.g; g.sr = on.r; kasa(); cal(eksik ? "guc" : "surgu", .6); garajCiz(); }
-function over() { if (G.sim) return; $("olt").textContent = one(["Tank hurda, komutan sapasağlam!", "Komutan biraz isli, ama iyi.", "Bu eli onlar aldı!"]); $("dirilt").hidden = !dirilt; show("ol"); }
+function over() { if (G.sim) return; run.sf = 1; store.set("run", { lv: run.lv, w: run.w, up: run.up, hp: run.hp, as: 0, oz: run.oz || 0 }); $("olt").textContent = one(["Tank hurda, komutan sapasağlam!", "Komutan biraz isli, ama iyi.", "Bu eli onlar aldı!"]); $("dirilt").hidden = !dirilt; show("ol"); }
 function pause(on) { if (on && G.st === "play") { G.st = "pause"; show("dur"); } else if (!on && G.st === "pause") { G.st = "play"; show(""); } hold.l = hold.r = hold.f = 0; aim = null; }
 
 /* ---------------- Bölüm haritası ----------------
@@ -824,7 +825,7 @@ function dugum(n, bitti, simdi) {
 let adReady = false, dirilt = null;
 function paraReklam() { const b = $("parareklam"); b.hidden = true; if (!adReady) return; adBreak({ type: "reward", name: "coins", beforeReward: (s) => { b.hidden = false; b.onclick = () => { b.hidden = true; s(); }; }, beforeAd: () => { adMuted = true; }, afterAd: () => { adMuted = false; }, adViewed: () => { para += 100; kasa(); garajCiz(); if (window.olc) olc("odul_alindi", { oyun: "paletli-patirti" }); }, adDismissed: () => {}, adBreakDone: () => { paraReklam(); } }); }
 function gecis(go) { if (!adReady) { go(); return; } let done = false; const f = () => { if (done) return; done = true; clearTimeout(t); go(); }, t = setTimeout(f, 1500); adBreak({ type: "next", name: "next_level", beforeAd: () => { clearTimeout(t); adMuted = true; }, afterAd: () => { adMuted = false; }, adBreakDone: f }); }
-function arm() { dirilt = null; if (!adReady) return; adBreak({ type: "reward", name: "revive", beforeReward: (s) => { dirilt = s; if (G.st === "dead") $("dirilt").hidden = false; }, beforeAd: () => { adMuted = true; }, afterAd: () => { adMuted = false; }, adViewed: () => { P.hp = st().max; P.sh = 0; B = B.filter((b) => b.me); G.dead = 0; G.st = "play"; show(""); hud(true); if (window.olc) olc("odul_alindi", { oyun: "paletli-patirti" }); arm(); }, adDismissed: arm, adBreakDone: () => {} }); }
+function arm() { dirilt = null; if (!adReady) return; adBreak({ type: "reward", name: "revive", beforeReward: (s) => { dirilt = s; if (G.st === "dead") $("dirilt").hidden = false; }, beforeAd: () => { adMuted = true; }, afterAd: () => { adMuted = false; }, adViewed: () => { run.sf = 0; P.hp = st().max; P.sh = 0; B = B.filter((b) => b.me); G.dead = 0; G.st = "play"; show(""); hud(true); if (window.olc) olc("odul_alindi", { oyun: "paletli-patirti" }); arm(); }, adDismissed: arm, adBreakDone: () => {} }); }
 if (typeof window.adConfig === "function") window.adConfig({ preloadAdBreaks: "on", sound: "on", onReady: () => { adReady = true; arm(); } });
 
 /* ---------------- Girdi ---------------- */
